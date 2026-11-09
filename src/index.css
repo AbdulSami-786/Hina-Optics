@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Cinzel", Georgia, serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-strong: var(--gold-strong);
+  --color-gold-soft: var(--gold-soft);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+  --color-on-gold: #141311;
+}
+
+/* Brand tokens — gold + black taken from the Hina Optics logo */
+:root {
+  --bg: #ffffff;
+  --surface: #f8f8f8;
+  --card: #ffffff;
+  --ink: #222222;
+  --muted: #55595e;
+  --line: #e4e4e4;
+  --gold: #c9a227;
+  --gold-strong: #8a6510;
+  --gold-soft: #f6edd3;
+  --inverse: #141311;
+  --on-inverse: #ffffff;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0d0c0a;
+  --surface: #161410;
+  --card: #1b1914;
+  --ink: #f4efe2;
+  --muted: #b3ab97;
+  --line: #2e2a21;
+  --gold: #d8b13a;
+  --gold-strong: #e3bf55;
+  --gold-soft: #2a2314;
+  --inverse: #f4efe2;
+  --on-inverse: #141311;
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--gold); color: #141311; }
+:focus-visible { outline: 2px solid var(--gold-strong); outline-offset: 2px; border-radius: 6px; }
+
+@layer components {
+  .container-x { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 640px) { .container-x { padding-inline: 1.5rem; } }
+  @media (min-width: 1024px) { .container-x { padding-inline: 2rem; } }
+
+  .section { padding-block: 3.5rem; }
+  .container-wide { width: 100%; max-width: 1400px; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 1024px) { .container-wide { padding-inline: 2rem; } }
+  @media (min-width: 1024px) { .section { padding-block: 5rem; } }
+
+  .heading-display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.015em; line-height: 1.15; }
+  .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-strong); }
+
+  .field {
+    width: 100%; height: 2.875rem; border-radius: 0.75rem; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); padding-inline: 0.875rem; font-size: 0.9375rem;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field:hover { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); }
+  .field:focus { outline: none; border-color: var(--gold-strong); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent); }
+  textarea.field { height: auto; padding-block: 0.75rem; }
+  .field-filled { border-color: var(--gold-strong); background: var(--gold-soft); }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fade-up .5s ease both; }
+@keyframes slide-in-right { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes slide-in-left { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
