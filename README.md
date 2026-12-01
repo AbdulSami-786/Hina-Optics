@@ -18,7 +18,7 @@ npm run build      # production build in /dist
 | `social` | Instagram / Facebook links. |
 | `OFFERS`, `PROMO_TICKER` | Sample offer text — replace with real offers. |
 
-Lens prices, contact-lens products and lens options live in `src/lib/catalog.js`. Prices in `products.json` are placeholders.
+Lens prices and lens options live in `src/lib/catalog.js`. Prices in `products.json` are placeholders.
 
 ## Frames and photos
 
@@ -34,7 +34,7 @@ After running it, re-apply any manual edits you made to `products.json` (it is r
 
 ## Features
 
-- Home, Glasses, Sunglasses, Contact lenses, product pages with a step-by-step lens picker, basket, WhatsApp checkout, saved frames, eye-test booking, offers, stores, help, about, contact.
+- Home, Glasses, Sunglasses, product pages with a step-by-step lens picker, basket, WhatsApp checkout, saved frames, eye-test booking, offers, stores, help, about, contact.
 - Prescription page: upload a photo → text is read in the browser (Tesseract OCR) → SPH / CYL / AXIS / ADD / PD fields are filled automatically. The photo never leaves the device.
 - Country detected from the visitor's IP (ipwho.is → ipapi.co → browser language). The flag + currency in the navbar can be changed manually. Live exchange rates from open.er-api.com with built-in fallback rates.
 - Night mode (follows the device, remembered after the visitor chooses).

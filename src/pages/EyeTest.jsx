@@ -7,7 +7,7 @@ import Button from '../components/ui/Button';
 import { Accordion, Breadcrumbs, PageHero, SectionHead } from '../components/ui/Bits';
 import { WhatsAppIcon } from '../components/ui/icons';
 
-const REASONS = ['Routine eye test', 'New glasses', 'Contact lens fitting', 'Child’s eye test', 'Headaches or blurry vision', 'Updating my prescription'];
+const REASONS = ['Routine eye test', 'New glasses', 'Child’s eye test', 'Headaches or blurry vision', 'Updating my prescription'];
 const SLOTS = ['Morning (10am – 12pm)', 'Afternoon (12pm – 4pm)', 'Evening (4pm – 8pm)'];
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -71,7 +71,7 @@ export default function EyeTest() {
           <div className="rounded-3xl border border-line bg-card p-6 sm:p-8">
             <h2 className="mb-4 text-xl font-bold">Please bring</h2>
             <ul className="space-y-3 text-[0.9375rem]">
-              {['Your current glasses or contact lenses', 'Your latest prescription, if you have it', 'A list of any medicines you take'].map((t) => <li key={t} className="flex items-start gap-3"><ClipboardList className="mt-0.5 h-5 w-5 shrink-0 text-gold-strong" />{t}</li>)}
+              {['Your current glasses', 'Your latest prescription, if you have it', 'A list of any medicines you take'].map((t) => <li key={t} className="flex items-start gap-3"><ClipboardList className="mt-0.5 h-5 w-5 shrink-0 text-gold-strong" />{t}</li>)}
             </ul>
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function EyeTest() {
       <section className="container-x section">
         <SectionHead eyebrow="Questions" title="Before you book" />
         <Accordion className="max-w-3xl" items={[
-          { q: 'How long does an eye test take?', a: 'Plan for around 30 to 45 minutes so we can take our time. Contact lens fittings can take a little longer.' },
+          { q: 'How long does an eye test take?', a: 'Plan for around 30 to 45 minutes so we can take our time.' },
           { q: 'Do I need an appointment?', a: 'We recommend booking so there is no waiting. You can also message us on WhatsApp and we will do our best to fit you in.' },
           { q: 'Can children have an eye test?', a: 'Yes. Mention it when you book so we can allow enough time.' },
         ]} />

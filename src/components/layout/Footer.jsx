@@ -8,8 +8,8 @@ import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '../ui/icons';
 
 // Light grey footer with four plain link columns, centred social icons and a thin legal bar (as in the reference)
 const COLS = [
-  { title: 'Browse', links: [['Glasses', '/glasses'], ['Sunglasses', '/sunglasses'], ['Contact lenses', '/contact-lenses'], ['Offers', '/offers'], ['Saved frames', '/wishlist'], ['Your basket', '/cart']] },
-  { title: 'Services', links: [['Book an eye test', '/eye-test'], ['Upload your prescription', '/prescription'], ['Contact lens fitting', '/eye-test'], ['Order on WhatsApp', '/help']] },
+  { title: 'Browse', links: [['Glasses', '/glasses'], ['Sunglasses', '/sunglasses'], ['Offers', '/offers'], ['Saved frames', '/wishlist'], ['Your basket', '/cart']] },
+  { title: 'Services', links: [['Book an eye test', '/eye-test'], ['Upload your prescription', '/prescription'], ['Order on WhatsApp', '/help']] },
   { title: 'Eye health', links: [['How to read a prescription', '/help'], ['Choosing lenses', '/help'], ['Prices and currency', '/help'], ['Help and FAQs', '/help']] },
   { title: 'About', links: [['About Hina Optics', '/about'], ['Find a store', '/stores'], ['Contact us', '/contact']] },
 ];

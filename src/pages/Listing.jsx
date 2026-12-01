@@ -113,9 +113,9 @@ export default function Listing({ type = 'glasses' }) {
         <div className="sticky top-[68px] z-20 -mx-4 mb-5 flex items-center justify-between gap-3 border-b border-line bg-bg/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
           <Button variant="soft" size="sm" onClick={() => setDrawer(true)} className="lg:hidden"><SlidersHorizontal className="h-4 w-4" />Filters{active.length ? ` (${active.length})` : ''}</Button>
           <p className="hidden text-sm text-muted lg:block" aria-live="polite"><strong className="text-ink">{list.length}</strong> {list.length === 1 ? 'frame' : 'frames'}</p>
-          <label className="flex items-center gap-2 text-sm">
+          <label className="flex min-w-0 items-center gap-2 text-sm">
             <span className="hidden font-semibold sm:inline">Sort by</span>
-            <select value={f.sort} onChange={(e) => setSort(e.target.value)} className="field h-10 w-auto min-w-44 pr-8 text-sm font-medium">
+            <select value={f.sort} onChange={(e) => setSort(e.target.value)} className="field h-10 w-auto min-w-0 max-w-full pr-8 text-sm font-medium sm:min-w-44">
               {SORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
             </select>
           </label>

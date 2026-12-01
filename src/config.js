@@ -34,7 +34,6 @@ export const SHOP = {
 export const OFFERS = [
   { id: 'coating', tag: 'Lens offer', title: 'Free blue-light filter', text: 'Add a blue-light filter to your single-vision lenses at no extra cost.', cta: 'Shop glasses', to: '/glasses' },
   { id: 'bundle', tag: 'Bundle', title: 'Glasses + sunglasses', text: 'Buy a pair of glasses and a pair of sunglasses together and save on the second frame.', cta: 'Shop sunglasses', to: '/sunglasses' },
-  { id: 'lenses', tag: 'Contact lenses', title: 'Subscribe & save', text: 'Order contact lenses every month on WhatsApp and get a loyalty price.', cta: 'See contact lenses', to: '/contact-lenses' },
 ];
 
 // Links shown in the dark strip under the header (label, route)

@@ -14,7 +14,7 @@ export default function Offers() {
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Offers' }]} />
       <PageHero eyebrow="Offers" title="Current offers">Ask us on WhatsApp how to claim any offer with your order.</PageHero>
       <div className="container-x py-10 sm:py-14">
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <div className="grid gap-5 sm:grid-cols-[repeat(auto-fit,minmax(18rem,1fr))] lg:gap-6">
           {OFFERS.map((o) => (
             <article key={o.id} className="group flex flex-col rounded-3xl border border-line bg-card p-7 transition hover:border-gold-strong hover:shadow-xl sm:p-8">
               <span className="w-fit rounded-full bg-gold-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold-strong">{o.tag}</span>

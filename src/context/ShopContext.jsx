@@ -15,7 +15,9 @@ function usePersisted(key, initial) {
 }
 
 export function ShopProvider({ children }) {
-  const [cart, setCart] = usePersisted('hina.cart', []);
+  const [savedCart, setCart] = usePersisted('hina.cart', []);
+  // contact lenses are paused: drop any left in a returning visitor's saved basket
+  const cart = useMemo(() => savedCart.filter((i) => i.kind !== 'contact'), [savedCart]);
   const [wishlist, setWishlist] = usePersisted('hina.wishlist', []);
   const [savedRx, setSavedRx] = usePersisted('hina.rx', null);
   const [cartOpen, setCartOpen] = useState(false);

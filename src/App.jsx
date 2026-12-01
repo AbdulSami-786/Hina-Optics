@@ -1,12 +1,11 @@
 import { lazy, useEffect } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
 import Listing from './pages/Listing';
 
 const loaders = {
   Product: () => import('./pages/Product'),
-  ContactLenses: () => import('./pages/ContactLenses'),
   Cart: () => import('./pages/Cart'),
   Checkout: () => import('./pages/Checkout'),
   Prescription: () => import('./pages/Prescription'),
@@ -20,7 +19,6 @@ const loaders = {
   NotFound: () => import('./pages/NotFound'),
 };
 const Product = lazy(loaders.Product);
-const ContactLenses = lazy(loaders.ContactLenses);
 const Cart = lazy(loaders.Cart);
 const Checkout = lazy(loaders.Checkout);
 const Prescription = lazy(loaders.Prescription);
@@ -56,7 +54,8 @@ export default function App() {
           <Route path="sunglasses" element={<Listing type="sunglasses" />} />
           <Route path="shop" element={<Listing type="all" />} />
           <Route path="product/:id" element={<Product />} />
-          <Route path="contact-lenses" element={<ContactLenses />} />
+          {/* Contact lenses are paused for now — old links go to the glasses page (page kept in pages/ContactLenses.jsx) */}
+          <Route path="contact-lenses" element={<Navigate to="/glasses" replace />} />
           <Route path="cart" element={<Cart />} />
           <Route path="checkout" element={<Checkout />} />
           <Route path="prescription" element={<Prescription />} />

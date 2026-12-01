@@ -27,7 +27,6 @@ export const FAQ = [
     group: 'Lenses',
     items: [
       { q: 'What is the difference between single vision, bifocal and varifocal?', a: 'Single vision lenses have one strength. Bifocals have two strengths separated by a visible line. Varifocal (progressive) lenses blend distance, middle and reading vision smoothly with no line.' },
-      { q: 'Do you sell contact lenses?', a: 'Yes. Browse the contact lenses page, add what you need and send your contact-lens prescription with your order. We can also arrange a lens fitting.' },
     ],
   },
 ];

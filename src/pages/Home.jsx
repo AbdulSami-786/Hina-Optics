@@ -1,13 +1,12 @@
 import { Eye, Glasses, Globe2, MapPin, MessageCircle, ScanLine, Store, Tag } from 'lucide-react';
 import { OFFERS, SHOP } from '../config';
-import { CONTACT_LENSES, PRODUCTS } from '../lib/catalog';
+import { PRODUCTS } from '../lib/catalog';
 import { waLink } from '../lib/whatsapp';
 import { useTitle } from '../lib/useTitle';
 import Button from '../components/ui/Button';
 import Price from '../components/ui/Price';
 import Carousel from '../components/Carousel';
 import ProductCard from '../components/ProductCard';
-import ContactArt from '../components/ContactArt';
 import { ArrowLink, CenterTitle, ProductImage } from '../components/ui/Bits';
 import { Link } from 'react-router-dom';
 
@@ -24,7 +23,6 @@ function Book() {
         <p className="mx-auto mt-5 max-w-xl text-lg text-muted">See better. Look better. Pick a time, send your prescription or order straight on WhatsApp.</p>
         <div className="mx-auto mt-9 flex max-w-5xl flex-col items-stretch justify-center gap-4 sm:mt-11 sm:flex-row sm:flex-wrap sm:items-center">
           <Button to="/eye-test" variant="dark" size="lg">Book an eye test</Button>
-          <Button to="/eye-test" variant="dark" size="lg">Book a contact lens fitting</Button>
           <Button to="/prescription" variant="dark" size="lg">Upload your prescription</Button>
           <Button href={waLink(`Hi ${SHOP.name}!`)} target="_blank" rel="noopener noreferrer" variant="dark" size="lg">Order on WhatsApp</Button>
         </div>
@@ -88,34 +86,6 @@ function Frames() {
   );
 }
 
-function ContactCard({ p }) {
-  return (
-    <Link to="/contact-lenses" className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card transition hover:border-gold-strong hover:shadow-md">
-      <div className="aspect-[4/3] bg-white p-2"><ContactArt tone={p.tone} label={p.name} /></div>
-      <div className="flex flex-1 flex-col gap-1 border-t border-line p-4">
-        <h3 className="text-base font-bold group-hover:text-gold-strong">{p.name}</h3>
-        <p className="text-[0.8125rem] text-muted">{p.kind === 'Care' ? 'Lens care' : `${p.kind} lenses`} · {p.pack}</p>
-        <Price amount={p.price} className="mt-2 text-base font-bold" />
-      </div>
-    </Link>
-  );
-}
-
-function Lenses() {
-  return (
-    <section className="border-t border-line">
-      <div className="container-x py-14 sm:py-20">
-        <CenterTitle sub="Looking for great-value contact lenses? You’ve come to the right place — order yours on WhatsApp.">Our best-loved contact lenses</CenterTitle>
-        <Carousel label="Contact lenses">{CONTACT_LENSES.slice(0, 6).map((p) => <ContactCard key={p.id} p={p} />)}</Carousel>
-        <div className="mt-10 flex flex-col items-stretch justify-center gap-4 sm:flex-row">
-          <Button to="/contact-lenses" variant="outline" size="lg">Shop contact lenses</Button>
-          <Button to="/prescription" variant="outline" size="lg">Upload prescription</Button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* 4 — Grey band with two highlights */
 function Highlights() {
   return (
@@ -130,10 +100,10 @@ function Highlights() {
           </div>
         </div>
         <div className="flex items-center gap-6 lg:border-l lg:border-line lg:pl-12">
-          <svg viewBox="0 0 64 64" className="h-16 w-16 shrink-0 sm:h-20 sm:w-20" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" aria-hidden="true"><path d="M14 50C6 40 14 14 40 8c8 0 14 2 14 2s2 6 0 14C48 48 28 60 14 50Z" /><path d="M18 46 46 18" /></svg>
+          <Eye className="h-16 w-16 shrink-0 sm:h-20 sm:w-20" strokeWidth={2} aria-hidden="true" />
           <div>
-            <h2 className="heading-display text-[1.75rem] sm:text-3xl">Contact lens fitting</h2>
-            <p className="mt-3 text-lg text-muted">New to contact lenses? We’ll help you find a pair that feels comfortable and suits your eyes.</p>
+            <h2 className="heading-display text-[1.75rem] sm:text-3xl">Book an eye test</h2>
+            <p className="mt-3 text-lg text-muted">Not sure about your prescription? Book a visit and we’ll help you choose the right frames and lenses.</p>
             <ArrowLink to="/eye-test" className="mt-4">Find out more</ArrowLink>
           </div>
         </div>
@@ -172,7 +142,7 @@ function TopOffers() {
   return (
     <section className="border-t border-line">
       <div className="container-x py-14 sm:py-20">
-        <CenterTitle sub="From glasses to contact lenses, here are some top offers from Hina Optics.">Top offers</CenterTitle>
+        <CenterTitle sub="From glasses to sunglasses, here are some top offers from Hina Optics.">Top offers</CenterTitle>
         <OfferRow eyebrow="Offer" title={o[1].title} text={o[1].text} link={o[1].cta} to={o[1].to}>
           <div className="grid grid-cols-2 gap-4"><Tile product={a} /><Tile product={b} /></div>
         </OfferRow>
@@ -204,7 +174,7 @@ function RxArt() {
 function Help() {
   const cards = [
     { art: <RxArt />, t: 'Upload your prescription', d: 'Take a photo of your prescription and we read the numbers for you — SPH, CYL, AXIS, ADD and PD. You check them, then send.', l: 'Upload prescription', to: '/prescription' },
-    { art: <div className="h-full bg-white p-2"><ContactArt tone="gold" /></div>, t: 'Contact lenses', d: 'Daily, monthly, toric and multifocal lenses, plus solutions and cases. Send your contact lens prescription with your order.', l: 'Shop contact lenses', to: '/contact-lenses' },
+    { art: <div className="grid h-full place-items-center bg-gold-soft text-gold-strong"><Eye className="h-16 w-16" strokeWidth={1.4} /></div>, t: 'Book an eye test', d: 'Pick a time that suits you and we’ll check your eyes, then help you choose frames and lenses that work for you.', l: 'Book an eye test', to: '/eye-test' },
     { art: <div className="grid h-full place-items-center bg-gold-soft text-gold-strong"><Store className="h-16 w-16" strokeWidth={1.4} /></div>, t: 'Visit our store', d: 'Come in to try frames on, get your eyes tested and collect your glasses. Opening hours and directions are on our stores page.', l: 'Find a store', to: '/stores' },
   ];
   return (
@@ -238,7 +208,6 @@ export default function Home() {
       <Book />
       <Why />
       <Frames />
-      <Lenses />
       <Highlights />
       <TopOffers />
       <Help />
