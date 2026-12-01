@@ -8,14 +8,14 @@ import ContactArt from '../components/ContactArt';
 
 export default function About() {
   useTitle('About us');
-  const a = getProduct('lumia');
+  const a = getProduct('ho-001');
   return (
     <>
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About us' }]} />
       <PageHero
         eyebrow="About us"
         title="See better. Look better."
-        image={<div className="w-80 overflow-hidden rounded-3xl border border-line bg-white shadow-xl"><ProductImage base={a.variants[1].images[1]} alt="" small /></div>}
+        image={a && <div className="w-80 overflow-hidden rounded-3xl border border-line bg-white shadow-xl"><ProductImage base={a.variants[0].images[0]} alt="" small /></div>}
       >
         {SHOP.name} is an eyewear shop for people who want to see clearly and look great doing it — powered glasses, sunglasses and contact lenses, with friendly help every step of the way.
       </PageHero>
@@ -23,7 +23,7 @@ export default function About() {
       <section className="container-x section">
         <SectionHead eyebrow="What we do" title="Three things, done well" />
         <div className="grid gap-5 md:grid-cols-3 lg:gap-6">
-          {[[Glasses, 'Powered glasses', 'Frames in acetate and metal with single vision, bifocal and varifocal lenses made to your prescription.'], [Sparkles, 'Sunglasses', 'Tints, gradients and mirrors in shapes that suit you — with prescription lenses available.'], [Eye, 'Contact lenses', 'Daily, monthly, toric and multifocal lenses, plus solutions and cases.']].map(([Icon, t, d]) => (
+          {[[Glasses, 'Powered glasses', 'Frames with single vision, bifocal and varifocal lenses made to your prescription.'], [Sparkles, 'Sunglasses', 'Tints, gradients and mirrors in shapes that suit you — with prescription lenses available.'], [Eye, 'Contact lenses', 'Daily, monthly, toric and multifocal lenses, plus solutions and cases.']].map(([Icon, t, d]) => (
             <div key={t} className="rounded-3xl border border-line bg-card p-7 sm:p-8">
               <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gold-soft text-gold-strong"><Icon className="h-7 w-7" /></span>
               <h3 className="mt-5 text-xl font-bold">{t}</h3><p className="mt-2 text-muted">{d}</p>

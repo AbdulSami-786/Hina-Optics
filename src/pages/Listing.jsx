@@ -9,7 +9,7 @@ import ProductCard from '../components/ProductCard';
 import { Breadcrumbs } from '../components/ui/Bits';
 
 const COPY = {
-  glasses: { title: 'Glasses', intro: 'Prescription-ready frames in acetate and metal. Pick a frame, add your lenses and we do the rest.' },
+  glasses: { title: 'Glasses', intro: 'Prescription-ready frames. Pick a frame, add your lenses and we do the rest.' },
   sunglasses: { title: 'Sunglasses', intro: 'Tinted, mirrored and gradient lenses — add your prescription to any pair.' },
   all: { title: 'All frames', intro: 'Every glasses and sunglasses frame in one place.' },
 };
@@ -123,7 +123,7 @@ export default function Listing({ type = 'glasses' }) {
 
         <div className="grid gap-10 lg:grid-cols-[17rem_1fr]">
           <aside className="hidden lg:block" aria-label="Filters">
-            <div className="sticky top-[168px] max-h-[calc(100vh-190px)] overflow-y-auto pr-2">
+            <div className="sticky top-[168px] max-h-[calc(100dvh-190px)] overflow-y-auto pr-2">
               <div className="flex items-center justify-between border-b border-line pb-3"><h2 className="text-lg font-bold">Filters</h2>{active.length > 0 && <button type="button" onClick={clear} className="text-sm font-semibold text-gold-strong hover:underline">Clear all</button>}</div>
               <Filters f={f} toggle={toggle} base={base} />
             </div>
@@ -153,9 +153,19 @@ export default function Listing({ type = 'glasses' }) {
               </>
             ) : (
               <div className="rounded-3xl border border-dashed border-line bg-surface px-6 py-16 text-center">
-                <p className="heading-display text-3xl">No frames match</p>
-                <p className="mx-auto mt-2 max-w-md text-muted">Try removing a filter or searching for something else.</p>
-                <Button onClick={clear} variant="primary" className="mt-6">Clear filters</Button>
+                {base.length === 0 ? (
+                  <>
+                    <p className="heading-display text-3xl">New styles coming soon</p>
+                    <p className="mx-auto mt-2 max-w-md text-muted">We are adding new frames here. Meanwhile, see our glasses or ask us on WhatsApp.</p>
+                    <Button to="/glasses" variant="primary" className="mt-6">Browse glasses</Button>
+                  </>
+                ) : (
+                  <>
+                    <p className="heading-display text-3xl">No frames match</p>
+                    <p className="mx-auto mt-2 max-w-md text-muted">Try removing a filter or searching for something else.</p>
+                    <Button onClick={clear} variant="primary" className="mt-6">Clear filters</Button>
+                  </>
+                )}
               </div>
             )}
           </section>
@@ -164,11 +174,11 @@ export default function Listing({ type = 'glasses' }) {
 
       {drawer && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
-          <button type="button" aria-label="Close filters" onClick={() => setDrawer(false)} className="absolute inset-0 bg-black/55" />
-          <div className="absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-3xl bg-bg shadow-2xl">
+          <button type="button" aria-label="Close filters" onClick={() => setDrawer(false)} className="fade-in absolute inset-0 bg-black/55" />
+          <div className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-3xl bg-bg shadow-2xl" style={{ animation: 'slide-in-up .3s cubic-bezier(.22,1,.36,1)' }}>
             <div className="flex items-center justify-between border-b border-line px-5 py-4"><h2 className="text-lg font-bold">Filters</h2><button type="button" onClick={() => setDrawer(false)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-full hover:bg-surface"><X className="h-5 w-5" /></button></div>
-            <div className="flex-1 overflow-y-auto px-5"><Filters f={f} toggle={toggle} base={base} /></div>
-            <div className="flex gap-3 border-t border-line p-4">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5"><Filters f={f} toggle={toggle} base={base} /></div>
+            <div className="flex gap-3 border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <Button variant="soft" onClick={clear} className="flex-1">Clear all</Button>
               <Button variant="primary" onClick={() => setDrawer(false)} className="flex-[2]">Show {list.length} frames</Button>
             </div>

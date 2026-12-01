@@ -78,8 +78,9 @@ export function LocaleProvider({ children }) {
 
   // convert from the shop's base currency (prices in products.json) to the visitor's currency
   const convert = useCallback((amountBase) => {
-    const base = rates[SHOP.baseCurrency] || 1;
-    const to = rates[currency] || FALLBACK_RATES[currency] || 1;
+    const fixed = SHOP.fixedRates || {};
+    const base = fixed[SHOP.baseCurrency] || rates[SHOP.baseCurrency] || 1;
+    const to = fixed[currency] || rates[currency] || FALLBACK_RATES[currency] || 1;
     return (amountBase / base) * to;
   }, [rates, currency]);
 

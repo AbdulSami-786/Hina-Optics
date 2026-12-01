@@ -24,8 +24,8 @@ export default function CartDrawer() {
   if (!cartOpen) return null;
   return (
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Your basket">
-      <button type="button" aria-label="Close basket" onClick={close} className="absolute inset-0 bg-black/55" />
-      <aside className="absolute inset-y-0 right-0 flex w-[min(94vw,26rem)] flex-col bg-bg shadow-2xl" style={{ animation: 'slide-in-right .25s ease' }}>
+      <button type="button" aria-label="Close basket" onClick={close} className="fade-in absolute inset-0 bg-black/55" />
+      <aside className="absolute inset-y-0 right-0 flex w-[min(94vw,26rem)] flex-col bg-bg shadow-2xl" style={{ animation: 'slide-in-right .3s cubic-bezier(.22,1,.36,1)' }}>
         <header className="flex h-[68px] shrink-0 items-center justify-between border-b border-line px-5">
           <h2 className="text-lg font-bold">Your basket <span className="font-normal text-muted">({count})</span></h2>
           <button ref={closeRef} type="button" onClick={close} aria-label="Close basket" className="grid h-10 w-10 place-items-center rounded-full hover:bg-surface"><X className="h-6 w-6" /></button>
@@ -40,7 +40,7 @@ export default function CartDrawer() {
           </div>
         ) : (
           <>
-            <ul className="flex-1 divide-y divide-line overflow-y-auto px-5">
+            <ul className="flex-1 divide-y divide-line overflow-y-auto overscroll-contain px-5">
               {cart.map((it) => (
                 <li key={it.key} className="flex gap-4 py-5">
                   <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl border border-line bg-white">

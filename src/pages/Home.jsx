@@ -1,6 +1,6 @@
 import { Eye, Glasses, Globe2, MapPin, MessageCircle, ScanLine, Store, Tag } from 'lucide-react';
 import { OFFERS, SHOP } from '../config';
-import { CONTACT_LENSES, PRODUCTS, getProduct } from '../lib/catalog';
+import { CONTACT_LENSES, PRODUCTS } from '../lib/catalog';
 import { waLink } from '../lib/whatsapp';
 import { useTitle } from '../lib/useTitle';
 import Button from '../components/ui/Button';
@@ -11,8 +11,9 @@ import ContactArt from '../components/ContactArt';
 import { ArrowLink, CenterTitle, ProductImage } from '../components/ui/Bits';
 import { Link } from 'react-router-dom';
 
-const pick = (ids) => ids.map(getProduct).filter(Boolean);
-const cheapest = Math.min(...PRODUCTS.filter((p) => p.type === 'glasses').map((p) => p.price));
+const GLASSES = PRODUCTS.filter((p) => p.type === 'glasses');
+const SUNGLASSES = PRODUCTS.filter((p) => p.type === 'sunglasses');
+const cheapest = GLASSES.length ? Math.min(...GLASSES.map((p) => p.price)) : 0;
 
 /* 1 — "Book your appointment today" block with four pill buttons */
 function Book() {
@@ -60,20 +61,21 @@ function Why() {
 
 /* 3 — Product carousels */
 function Frames() {
-  const list = pick(['charlotte', 'bond', 'linda', 'parrot', 'celine', 'felix', 'mount', 'ruby', 'amelia', 'sofia']);
-  const sun = pick(['andrew', 'garfield', 'lumia', 'monaco', 'bevis', 'max', 'tom', 'karl']);
+  const list = GLASSES.slice(0, 10);
+  const sun = SUNGLASSES.slice(0, 8);
   return (
     <>
       <section className="border-t border-line">
         <div className="container-x py-14 sm:py-20">
-          <CenterTitle sub="Explore our most popular styles in acetate and metal. There’s sure to be something for you.">Our freshest frames</CenterTitle>
+          <CenterTitle sub="Explore our newest styles. There’s sure to be something for you.">Our freshest frames</CenterTitle>
           <Carousel label="Freshest frames">{list.map((p, i) => <ProductCard key={p.id} product={p} priority={i < 4} />)}</Carousel>
           <div className="mt-10 flex flex-col items-stretch justify-center gap-4 sm:flex-row">
             <Button to="/glasses" variant="outline" size="lg">Browse glasses</Button>
-            <Button to="/sunglasses" variant="outline" size="lg">Browse prescription sunglasses</Button>
+            {sun.length > 0 && <Button to="/sunglasses" variant="outline" size="lg">Browse prescription sunglasses</Button>}
           </div>
         </div>
       </section>
+      {sun.length > 0 && (
       <section className="border-t border-line">
         <div className="container-x py-14 sm:py-20">
           <CenterTitle sub="Tints, gradients and mirrors — add your prescription to any pair.">Sunglasses for every season</CenterTitle>
@@ -81,6 +83,7 @@ function Frames() {
           <div className="mt-10 flex justify-center"><Button to="/sunglasses" variant="outline" size="lg">Browse sunglasses</Button></div>
         </div>
       </section>
+      )}
     </>
   );
 }
@@ -163,21 +166,21 @@ function OfferRow({ eyebrow, title, text, link, to, flip = false, children }) {
 }
 
 function TopOffers() {
-  const [a, b, c, d, e] = pick(['charlotte', 'andrew', 'lumia', 'drew', 'monaco']);
+  const [a, b, c] = GLASSES;
   const o = OFFERS;
+  if (!a || !b) return null;
   return (
     <section className="border-t border-line">
       <div className="container-x py-14 sm:py-20">
         <CenterTitle sub="From glasses to contact lenses, here are some top offers from Hina Optics.">Top offers</CenterTitle>
         <OfferRow eyebrow="Offer" title={o[1].title} text={o[1].text} link={o[1].cta} to={o[1].to}>
-          <div className="grid grid-cols-2 gap-4"><Tile product={a} /><Tile product={b} v={2} /></div>
+          <div className="grid grid-cols-2 gap-4"><Tile product={a} /><Tile product={b} /></div>
         </OfferRow>
-        <OfferRow flip eyebrow="Just in" title="New colours in bold acetate" text="Rich tortoiseshells, crystal tones and deep colours in comfortable, modern shapes. Every frame is shown from the front, angle and side." link="Browse glasses" to="/glasses?sort=new">
-          <Tile product={c} v={1} shot={1} className="[&_img]:p-4" />
-        </OfferRow>
-        <OfferRow eyebrow="Just in" title="Light, slim metal frames" text="Fine metal frames and aviator sunglasses for a clean, lightweight look. Add your prescription to any pair." link="Browse metal frames" to="/glasses?material=Metal">
-          <div className="grid grid-cols-2 gap-4"><Tile product={d} /><Tile product={e} v={1} /></div>
-        </OfferRow>
+        {c && (
+          <OfferRow flip eyebrow="Just in" title="New arrivals" text="Fresh frames in bold, classic and clear styles. Every frame is shown in real photos, and you can add your own lenses." link="Browse glasses" to="/glasses?sort=new">
+            <Tile product={c} className="[&_img]:p-4" />
+          </OfferRow>
+        )}
       </div>
     </section>
   );

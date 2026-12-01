@@ -29,14 +29,14 @@ export default function MobileMenu({ open, onClose }) {
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-      <button type="button" aria-label="Close menu" onClick={onClose} className="absolute inset-0 bg-black/55" />
-      <div className="absolute inset-y-0 left-0 flex w-[min(88vw,24rem)] flex-col bg-bg shadow-2xl" style={{ animation: 'slide-in-left .25s ease' }}>
+      <button type="button" aria-label="Close menu" onClick={onClose} className="fade-in absolute inset-0 bg-black/55" />
+      <div className="absolute inset-y-0 left-0 flex w-[min(88vw,24rem)] flex-col bg-bg shadow-2xl" style={{ animation: 'slide-in-left .3s cubic-bezier(.22,1,.36,1)' }}>
         <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-line px-4">
           <Logo size="sm" />
           <button type="button" onClick={onClose} aria-label="Close menu" className="grid h-10 w-10 place-items-center rounded-full hover:bg-surface"><X className="h-6 w-6" /></button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 py-4">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4">
           <SearchBox onDone={onClose} />
           <Button to="/eye-test" variant="gold" full className="mt-4"><CalendarCheck className="h-4 w-4" />Book an eye test</Button>
 

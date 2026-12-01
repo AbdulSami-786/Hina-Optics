@@ -50,14 +50,24 @@
   color-scheme: dark;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 9rem; }
 body {
+  overflow-x: clip; /* a stray wide element can never make the page scroll sideways */
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+/* touch: no 300ms tap delay, no grey flash on tap */
+a, button, summary, label, select, input, textarea { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+img { max-width: 100%; }
+
+/* iOS Safari zooms the page when a field under 16px is focused — keep fields at 16px on phones/tablets */
+@media (max-width: 1023px) {
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+}
+
 ::selection { background: var(--gold); color: #141311; }
 :focus-visible { outline: 2px solid var(--gold-strong); outline-offset: 2px; border-radius: 6px; }
 
@@ -90,6 +100,11 @@ body {
 
 @keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .fade-up { animation: fade-up .5s ease both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade-in .25s ease both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in .35s cubic-bezier(.22,1,.36,1) both; }
+@keyframes slide-in-up { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes slide-in-right { from { transform: translateX(100%); } to { transform: none; } }
 @keyframes slide-in-left { from { transform: translateX(-100%); } to { transform: none; } }
 @keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }

@@ -1,0 +1,130 @@
+{
+ "jobs": [
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.52.01 PM.jpeg",
+   "web": "public/img/skecho/skecho-28023/v0-0",
+   "master": "edited-photos/Skecho 28023 - Blue Fade 1.jpg",
+   "blueFrame": true,
+   "translucent": false
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.51.59 PM (1).jpeg",
+   "web": "public/img/skecho/skecho-28023/v1-0",
+   "master": "edited-photos/Skecho 28023 - Grey Crystal 1.jpg",
+   "blueFrame": false,
+   "translucent": true
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.51.57 PM.jpeg",
+   "web": "public/img/skecho/skecho-28048/v0-0",
+   "master": "edited-photos/Skecho 28048 - Black 1.jpg",
+   "blueFrame": false,
+   "translucent": false
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.52.05 PM (1).jpeg",
+   "web": "public/img/skecho/skecho-28004/v0-0",
+   "master": "edited-photos/Skecho 28004 - Crystal Clear 1.jpg",
+   "blueFrame": false,
+   "translucent": true
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.52.06 PM (1).jpeg",
+   "web": "public/img/skecho/skecho-28004/v1-0",
+   "master": "edited-photos/Skecho 28004 - Grey Fade 1.jpg",
+   "blueFrame": false,
+   "translucent": true
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.52.01 PM (1).jpeg",
+   "web": "public/img/skecho/skecho-28106/v0-0",
+   "master": "edited-photos/Skecho 28106 - Brown 1.jpg",
+   "blueFrame": false,
+   "translucent": false
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.52.02 PM.jpeg",
+   "web": "public/img/skecho/skecho-28106/v0-1",
+   "master": "edited-photos/Skecho 28106 - Brown 2.jpg",
+   "blueFrame": false,
+   "translucent": false
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.52.03 PM.jpeg",
+   "web": "public/img/skecho/skecho-28106/v1-0",
+   "master": "edited-photos/Skecho 28106 - Wine Red 1.jpg",
+   "blueFrame": false,
+   "translucent": false
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.52.04 PM.jpeg",
+   "web": "public/img/skecho/skecho-28106/v1-1",
+   "master": "edited-photos/Skecho 28106 - Wine Red 2.jpg",
+   "blueFrame": false,
+   "translucent": false
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.52.04 PM (1).jpeg",
+   "web": "public/img/skecho/skecho-28106/v2-0",
+   "master": "edited-photos/Skecho 28106 - Olive 1.jpg",
+   "blueFrame": false,
+   "translucent": false
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.52.05 PM.jpeg",
+   "web": "public/img/skecho/skecho-28106/v2-1",
+   "master": "edited-photos/Skecho 28106 - Olive 2.jpg",
+   "blueFrame": false,
+   "translucent": false
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.52.06 PM (2).jpeg",
+   "web": "public/img/skecho/skecho-20043/v0-0",
+   "master": "edited-photos/Skecho 20043 - Black Fade 1.jpg",
+   "blueFrame": false,
+   "translucent": false
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.52.07 PM.jpeg",
+   "web": "public/img/skecho/skecho-20043/v0-1",
+   "master": "edited-photos/Skecho 20043 - Black Fade 2.jpg",
+   "blueFrame": false,
+   "translucent": false
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.52.07 PM (1).jpeg",
+   "web": "public/img/skecho/skecho-20043/v1-0",
+   "master": "edited-photos/Skecho 20043 - Sky Blue 1.jpg",
+   "blueFrame": true,
+   "translucent": true
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.52.08 PM.jpeg",
+   "web": "public/img/skecho/skecho-20043/v1-1",
+   "master": "edited-photos/Skecho 20043 - Sky Blue 2.jpg",
+   "blueFrame": true,
+   "translucent": true
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.51.58 PM.jpeg",
+   "web": "public/img/skecho/skecho-49-24/v0-0",
+   "master": "edited-photos/Skecho 49-24 - Sand Beige 1.jpg",
+   "blueFrame": false,
+   "translucent": false
+  },
+  {
+   "src": "public/product/WhatsApp Image 2026-11-18 at 4.51.59 PM.jpeg",
+   "web": "public/img/skecho/skecho-49-24/v0-1",
+   "master": "edited-photos/Skecho 49-24 - Sand Beige 2.jpg",
+   "blueFrame": false,
+   "translucent": false
+  },
+  {
+   "src": "public/product/pro.jpeg",
+   "web": "public/img/skecho/skecho-20042/v0-0",
+   "master": "edited-photos/Skecho 20042 - Crystal Clear 1.jpg",
+   "blueFrame": false,
+   "translucent": true
+  }
+ ]
+}

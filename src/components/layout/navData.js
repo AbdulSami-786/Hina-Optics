@@ -1,16 +1,16 @@
-import { SHAPES } from '../../lib/catalog';
+import { GENDERS, MATERIALS, SHAPES } from '../../lib/catalog';
 
 const frameMenu = (base, label) => ({
   columns: [
-    { title: 'Shop by gender', links: [['Men', `${base}?gender=Men`], ['Women', `${base}?gender=Women`], ['Unisex', `${base}?gender=Unisex`], [`All ${label}`, base]] },
+    { title: 'Shop by gender', links: [...GENDERS.map((g) => [g, `${base}?gender=${g}`]), [`All ${label}`, base]] },
     { title: 'Shop by shape', links: SHAPES.map((s) => [s, `${base}?shape=${encodeURIComponent(s)}`]) },
-    { title: 'Shop by material', links: [['Acetate', `${base}?material=Acetate`], ['Metal', `${base}?material=Metal`], ['Newest', `${base}?sort=new`], ['Price: low to high', `${base}?sort=low`]] },
+    { title: 'Shop by material', links: [...MATERIALS.map((m) => [m, `${base}?material=${m}`]), ['Newest', `${base}?sort=new`], ['Price: low to high', `${base}?sort=low`]] },
   ],
 });
 
 export const NAV = [
-  { label: 'Glasses', to: '/glasses', menu: { ...frameMenu('/glasses', 'glasses'), feature: { id: 'charlotte', title: 'Bold acetate frames', to: '/glasses?material=Acetate' } } },
-  { label: 'Sunglasses', to: '/sunglasses', menu: { ...frameMenu('/sunglasses', 'sunglasses'), feature: { id: 'andrew', title: 'Tints & colours', to: '/sunglasses' } } },
+  { label: 'Glasses', to: '/glasses', menu: { ...frameMenu('/glasses', 'glasses'), feature: { id: 'ho-001', title: 'New arrivals', to: '/glasses?sort=new' } } },
+  { label: 'Sunglasses', to: '/sunglasses', menu: { ...frameMenu('/sunglasses', 'sunglasses'), feature: { id: 'ho-004', title: 'Tints & colours', to: '/sunglasses' } } },
   {
     label: 'Contact lenses', to: '/contact-lenses',
     menu: {

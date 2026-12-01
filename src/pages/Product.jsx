@@ -57,12 +57,12 @@ function Gallery({ images, alt }) {
     <div>
       <div
         ref={box}
-        onMouseEnter={() => setZoom(true)}
-        onMouseLeave={() => setZoom(false)}
-        onMouseMove={move}
-        className="relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-3xl border border-line bg-white"
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setZoom(true)}
+        onPointerLeave={() => setZoom(false)}
+        onPointerMove={(e) => e.pointerType === 'mouse' && move(e)}
+        className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-white [@media(hover:hover)]:cursor-zoom-in"
       >
-        <img src={`${images[i]}.webp`} alt={`${alt} — ${labels[i] || 'view'}`} width="1200" height="900" className="h-full w-full object-contain transition-transform duration-200" style={{ transform: zoom ? 'scale(1.9)' : 'scale(1)', transformOrigin: pos }} />
+        <img src={`${images[i]}.webp`} alt={`${alt} — ${labels[i] || 'view'}`} width="1200" height="900" decoding="async" fetchPriority="high" className="h-full w-full object-contain transition-transform duration-200 will-change-transform" style={{ transform: zoom ? 'scale(1.9)' : 'scale(1)', transformOrigin: pos }} />
       </div>
       <div className="mt-3 grid grid-cols-3 gap-3">
         {images.map((src, k) => (
@@ -132,6 +132,13 @@ export default function Product() {
               {product.badge && <span className="mb-2 inline-block rounded-full bg-inverse px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-on-inverse">{product.badge}</span>}
               <h1 className="heading-display text-4xl sm:text-5xl">{product.name}</h1>
               <p className="mt-2 text-muted">{type === 'sunglasses' ? 'Sunglasses' : 'Glasses'} · {product.shape} · {product.material} · {product.gender}</p>
+              {(product.brand || product.size) && (
+                <p className="mt-1 text-sm text-muted">
+                  {product.brand && <><span className="font-semibold text-ink">Brand:</span> {product.brand}</>}
+                  {product.brand && product.size && ' · '}
+                  {product.size && <><span className="font-semibold text-ink">Size:</span> {product.size} mm</>}
+                </p>
+              )}
             </div>
             <button type="button" onClick={() => toggleWish(product.id)} aria-pressed={saved} aria-label={saved ? 'Remove from saved' : 'Save frame'} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line transition hover:border-gold-strong">
               <Heart className={`h-5 w-5 ${saved ? 'fill-[#c0262d] text-[#c0262d]' : ''}`} />
@@ -140,6 +147,8 @@ export default function Product() {
 
           <p className="mt-4 text-3xl font-bold"><Price amount={total} /></p>
           <p className="text-sm text-muted">{extra > 0 ? <>Frame <Price amount={product.price} /> + lenses &amp; options <Price amount={extra} /></> : 'Frame price. Choose your lenses below.'}</p>
+
+          {product.description && <p className="mt-4 max-w-prose leading-relaxed text-muted">{product.description}</p>}
 
           <div className="mt-6">
             <p className="mb-2.5 text-sm"><span className="font-semibold">Colour:</span> <span className="text-muted">{v.name}</span></p>
@@ -216,7 +225,7 @@ export default function Product() {
       )}
 
       {/* mobile sticky buy bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur sm:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:hidden">
         <div className="flex items-center gap-3">
           <div className="min-w-0"><p className="text-xs text-muted">Total</p><Price amount={total} className="text-lg font-bold" /></div>
           <Button variant="gold" full onClick={add} className="flex-1">{added ? <><Check className="h-5 w-5" />Added</> : <><ShoppingBag className="h-5 w-5" />Add to basket</>}</Button>

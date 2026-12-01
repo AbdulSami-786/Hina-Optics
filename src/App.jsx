@@ -1,32 +1,54 @@
-import { lazy, Suspense } from 'react';
+import { lazy, useEffect } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
 import Listing from './pages/Listing';
 
-const Product = lazy(() => import('./pages/Product'));
-const ContactLenses = lazy(() => import('./pages/ContactLenses'));
-const Cart = lazy(() => import('./pages/Cart'));
-const Checkout = lazy(() => import('./pages/Checkout'));
-const Prescription = lazy(() => import('./pages/Prescription'));
-const EyeTest = lazy(() => import('./pages/EyeTest'));
-const Offers = lazy(() => import('./pages/Offers'));
-const Stores = lazy(() => import('./pages/Stores'));
-const About = lazy(() => import('./pages/About'));
-const Contact = lazy(() => import('./pages/Contact'));
-const Help = lazy(() => import('./pages/Help'));
-const Wishlist = lazy(() => import('./pages/Wishlist'));
-const NotFound = lazy(() => import('./pages/NotFound'));
+const loaders = {
+  Product: () => import('./pages/Product'),
+  ContactLenses: () => import('./pages/ContactLenses'),
+  Cart: () => import('./pages/Cart'),
+  Checkout: () => import('./pages/Checkout'),
+  Prescription: () => import('./pages/Prescription'),
+  EyeTest: () => import('./pages/EyeTest'),
+  Offers: () => import('./pages/Offers'),
+  Stores: () => import('./pages/Stores'),
+  About: () => import('./pages/About'),
+  Contact: () => import('./pages/Contact'),
+  Help: () => import('./pages/Help'),
+  Wishlist: () => import('./pages/Wishlist'),
+  NotFound: () => import('./pages/NotFound'),
+};
+const Product = lazy(loaders.Product);
+const ContactLenses = lazy(loaders.ContactLenses);
+const Cart = lazy(loaders.Cart);
+const Checkout = lazy(loaders.Checkout);
+const Prescription = lazy(loaders.Prescription);
+const EyeTest = lazy(loaders.EyeTest);
+const Offers = lazy(loaders.Offers);
+const Stores = lazy(loaders.Stores);
+const About = lazy(loaders.About);
+const Contact = lazy(loaders.Contact);
+const Help = lazy(loaders.Help);
+const Wishlist = lazy(loaders.Wishlist);
+const NotFound = lazy(loaders.NotFound);
 
-const Loading = () => (
-  <div className="grid min-h-[50vh] place-items-center" role="status" aria-label="Loading">
-    <span className="h-10 w-10 animate-spin rounded-full border-4 border-line border-t-gold-strong" />
-  </div>
-);
+// After the first page has loaded, quietly fetch the other pages so navigation feels instant
+// (skipped on data-saver / slow connections).
+function usePrefetchRoutes() {
+  useEffect(() => {
+    const c = navigator.connection;
+    if (c?.saveData || /2g/.test(c?.effectiveType || '')) return undefined;
+    const run = () => Object.values(loaders).forEach((load) => load().catch(() => {}));
+    const ric = window.requestIdleCallback;
+    const id = ric ? ric(run, { timeout: 4000 }) : setTimeout(run, 2500);
+    return () => (ric ? window.cancelIdleCallback(id) : clearTimeout(id));
+  }, []);
+}
 
 export default function App() {
+  usePrefetchRoutes();
   return (
-    <Suspense fallback={<Loading />}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
@@ -48,6 +70,5 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-    </Suspense>
   );
 }

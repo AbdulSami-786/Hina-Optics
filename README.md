@@ -22,6 +22,10 @@ Lens prices, contact-lens products and lens options live in `src/lib/catalog.js`
 
 ## Frames and photos
 
+**Current products** are built from the photos in `public/hinaoptics/` (your finished photos). `python scripts/photo-cleanup/frame_hinaoptics.py` re-frames each one onto the same 4:3 white canvas with the logo in the same corner and saves it to `public/img/hinaoptics/`; then `node scripts/build-hinaoptics-catalog.mjs` rebuilds `src/data/extra-products.json` (edit its `ROWS` table for per-photo details and its `GROUPS` table to merge photos of the same frame into one product with colour options; prices are set at the top). The old catalogue is still in git history.
+
+The notes below describe the older `npm run assets` workflow, which now only runs with `npm run assets -- --force`.
+
 Raw photos go in `public/product/`, named `ModelName 1.jpg`, `ModelName 2.jpg` … Every **three** photos = one colour (front, angle, side).
 
 `npm run assets` resizes them to web size (`public/img/`) and rebuilds `src/data/products.json`.

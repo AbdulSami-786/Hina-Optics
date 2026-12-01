@@ -5,6 +5,13 @@ import path from 'path';
 import sharp from 'sharp';
 import { NAMES, swatch } from './colour-names.mjs';
 
+// The old catalogue was removed on purpose (new products live in src/data/extra-products.json).
+// This script would rebuild it from the old raw photos in public/product, so it only runs with --force.
+if (!process.argv.includes('--force')) {
+  console.log('Skipped: this would bring back the old catalogue. Run `npm run assets -- --force` if you really want that.');
+  process.exit(0);
+}
+
 const SRC = 'public/product';
 const OUT = 'public/img/p';
 const DATA = 'src/data/products.json';
@@ -100,7 +107,8 @@ async function samples(buf) {
 }
 
 // ---------- group files into models and colour variants ----------
-const files = fs.readdirSync(SRC).filter((f) => /\.(jpe?g|png)$/i.test(f));
+// WhatsApp / pro.jpeg photos are cleaned separately (scripts/photo-cleanup) and live in src/data/extra-products.json
+const files = fs.readdirSync(SRC).filter((f) => /\.(jpe?g|png)$/i.test(f) && !/^(whatsapp image|pro\.)/i.test(f));
 const models = {};
 for (const f of files) {
   const key = f.replace(/\s*\(?\d+\)?\.(jpe?g|png)$/i, '').trim().toLowerCase();

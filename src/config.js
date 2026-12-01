@@ -23,6 +23,10 @@ export const SHOP = {
   // to each visitor's local currency.
   baseCurrency: 'USD',
 
+  // Currencies shown at a fixed rate instead of the live exchange rate, so shop prices stay round.
+  // 280 means a price of 4.4643 in products.json is always shown as exactly PKR 1,250 to visitors in Pakistan.
+  fixedRates: { PKR: 280 },
+
   social: { instagram: '#', facebook: '#' },
 };
 
