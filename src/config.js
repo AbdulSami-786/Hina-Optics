@@ -6,14 +6,13 @@ export const SHOP = {
   tagline: 'See Better. Look Better.',
 
   // WhatsApp number that receives orders. International format, digits only (no + or spaces).
-  // TODO: replace with the real shop number.
-  whatsapp: '923000000000',
-  phoneDisplay: '+92 300 0000000',
-  email: 'hello@hinaoptics.com',
+  whatsapp: '923142108766',
+  phoneDisplay: '+92 314 2108766',
+  email: 'shahjee2327@gmail.com',
 
-  // TODO: real address + opening hours
-  address: 'Shop address line, Main Market, Your City',
-  mapQuery: 'Hina Optics',
+  // TODO: confirm opening hours
+  address: 'C-1, Shop #2, Gulberg Chowrangi, Block 18, F.B. Area, Karachi',
+  mapQuery: 'Shop 2, C-1, Gulberg Chowrangi, Block 18, F.B. Area, Karachi',
   hours: [
     ['Mon – Sat', '10:00 – 21:00'],
     ['Sunday', '12:00 – 19:00'],
