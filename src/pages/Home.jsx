@@ -1,4 +1,4 @@
-import { Eye, Glasses, Globe2, MapPin, MessageCircle, ScanLine, Store, Tag } from 'lucide-react';
+import { ChevronRight, Eye, Glasses, Globe2, MapPin, MessageCircle, ScanLine, Store, Tag } from 'lucide-react';
 import { OFFERS, SHOP } from '../config';
 import { PRODUCTS } from '../lib/catalog';
 import { waLink } from '../lib/whatsapp';
@@ -14,17 +14,51 @@ const GLASSES = PRODUCTS.filter((p) => p.type === 'glasses');
 const SUNGLASSES = PRODUCTS.filter((p) => p.type === 'sunglasses');
 const cheapest = GLASSES.length ? Math.min(...GLASSES.map((p) => p.price)) : 0;
 
-/* 1 — "Book your appointment today" block with four pill buttons */
-function Book() {
+/* 1 — Shop by category: six plain buttons (no photos). "soon" ones are not links yet. */
+const CATEGORIES = [
+  { label: 'Sunglasses', sub: 'Men', to: '/sunglasses?gender=Men' },
+  { label: 'Sunglasses', sub: 'Women', to: '/sunglasses?gender=Women' },
+  { label: 'Eyeglasses', sub: 'Men', to: '/glasses?gender=Men' },
+  { label: 'Eyeglasses', sub: 'Women', to: '/glasses?gender=Women' },
+  { label: 'Contact lenses', soon: true },
+  { label: 'Kids glasses', soon: true },
+];
+
+function CategoryTile({ c }) {
+  const name = c.sub ? `${c.label} · ${c.sub}` : c.label;
+  const text = (
+    <span className="min-w-0">
+      <span className="block text-base font-bold sm:text-xl">{c.label}</span>
+      {c.sub && <span className="mt-0.5 block text-sm text-muted sm:text-base">{c.sub}</span>}
+    </span>
+  );
+  const base = 'flex min-h-24 items-center justify-between gap-3 rounded-xl border px-5 py-4 sm:min-h-28 sm:px-7';
+  if (c.soon) {
+    return (
+      <div className={`${base} border-dashed border-line bg-card text-muted`} aria-label={`${name}, coming soon`}>
+        {text}
+        <span className="shrink-0 rounded-full bg-gold-soft px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-gold-strong">Soon</span>
+      </div>
+    );
+  }
+  return (
+    <Link to={c.to} aria-label={name} className={`group ${base} border-line bg-card transition hover:border-gold-strong hover:shadow-md active:scale-[.98]`}>
+      {text}
+      <ChevronRight className="h-5 w-5 shrink-0 text-gold-strong transition group-hover:translate-x-0.5" strokeWidth={2.5} aria-hidden="true" />
+    </Link>
+  );
+}
+
+function Categories() {
   return (
     <section className="bg-surface">
-      <div className="container-x py-14 text-center sm:py-20 lg:py-24">
-        <h1 className="heading-display text-[2.5rem] text-gold-strong sm:text-6xl lg:text-[4.25rem]">Book your eye test today</h1>
-        <p className="mx-auto mt-5 max-w-xl text-lg text-muted">See better. Look better. Pick a time, send your prescription or order straight on WhatsApp.</p>
-        <div className="mx-auto mt-9 flex max-w-5xl flex-col items-stretch justify-center gap-4 sm:mt-11 sm:flex-row sm:flex-wrap sm:items-center">
-          <Button to="/eye-test" variant="dark" size="lg">Book an eye test</Button>
-          <Button to="/prescription" variant="dark" size="lg">Upload your prescription</Button>
-          <Button href={waLink(`Hi ${SHOP.name}!`)} target="_blank" rel="noopener noreferrer" variant="dark" size="lg">Order on WhatsApp</Button>
+      <div className="container-x py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+          <h1 className="heading-display text-[2rem] text-gold-strong sm:text-5xl">Shop by category</h1>
+          <p className="mt-3 text-base text-muted sm:text-lg">See better. Look better. Find your frames, then order on WhatsApp.</p>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+          {CATEGORIES.map((c) => <CategoryTile key={c.label + (c.sub || '')} c={c} />)}
         </div>
       </div>
     </section>
@@ -40,7 +74,8 @@ function Why() {
     [MessageCircle, 'Real help on WhatsApp', 'Chat with us', null],
   ];
   return (
-    <section className="container-x py-12 sm:py-16">
+    <section className="border-t border-line">
+      <div className="container-x py-12 sm:py-16">
       <CenterTitle className="!mb-8">Why choose Hina Optics?</CenterTitle>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {items.map(([Icon, t, l, to]) => (
@@ -52,6 +87,7 @@ function Why() {
             </div>
           </div>
         ))}
+      </div>
       </div>
     </section>
   );
@@ -205,11 +241,11 @@ export default function Home() {
   useTitle('');
   return (
     <>
-      <Book />
-      <Why />
+      <Categories />
       <Frames />
       <Highlights />
       <TopOffers />
+      <Why />
       <Help />
     </>
   );

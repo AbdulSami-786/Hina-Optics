@@ -16,7 +16,7 @@ npm run build      # production build in /dist
 | `phoneDisplay`, `email`, `address`, `hours`, `mapQuery` | Real shop details (also drives the map on the Stores page). |
 | `baseCurrency` | The currency your prices in `src/data/products.json` are written in. Visitors see them converted to their own currency. |
 | `social` | Instagram / Facebook links. |
-| `OFFERS`, `PROMO_TICKER` | Sample offer text — replace with real offers. |
+| `OFFERS` | Sample offer text — replace with real offers. |
 
 Lens prices and lens options live in `src/lib/catalog.js`. Prices in `products.json` are placeholders.
 

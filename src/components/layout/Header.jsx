@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Heart, MapPin, Moon, Search, ShoppingBag, Sun, X } from 'lucide-react';
-import { PROMO_LINKS } from '../../config';
+import { ChevronDown, Heart, MapPin, Menu, Moon, Search, ShoppingBag, Sun, X } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useShop } from '../../context/ShopContext';
 import { getProduct } from '../../lib/catalog';
@@ -11,22 +10,6 @@ import { ProductImage } from '../ui/Bits';
 import LocaleSelector from './LocaleSelector';
 import SearchBox from './SearchBox';
 import { NAV } from './navData';
-
-// Dark strip with underlined links, like the reference
-function PromoStrip() {
-  return (
-    <div className="bg-[#141311] text-white dark:border-b dark:border-line">
-      <ul className="container-x flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-3.5 text-center text-[0.9375rem] font-medium leading-snug">
-        {PROMO_LINKS.map((l, i) => (
-          <li key={l.label} className="flex items-center gap-3">
-            {i > 0 && <span aria-hidden="true" className="opacity-70">|</span>}
-            <Link to={l.to} className="underline underline-offset-4 hover:text-gold">{l.label}</Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 function MegaPanel({ menu, onNavigate }) {
   const feat = menu.feature && getProduct(menu.feature.id);
@@ -133,7 +116,7 @@ export default function Header({ onMenu }) {
       <header className="sticky top-0 z-40 border-b border-line bg-bg">
         {/* ---------- mobile ---------- */}
         <div className="container-x grid h-16 grid-cols-[1fr_auto_1fr] items-center lg:hidden">
-          <button type="button" onClick={onMenu} className="justify-self-start py-2 pr-3 text-lg font-semibold" aria-label="Open menu">Menu</button>
+          <button type="button" onClick={onMenu} className="-ml-2 grid h-11 w-11 place-items-center justify-self-start rounded-full transition hover:bg-surface" aria-label="Open menu" aria-haspopup="dialog"><Menu className="h-6 w-6" strokeWidth={2.2} /></button>
           <Logo size="md" compactMobile />
           <div className="flex items-center justify-end gap-0.5">
             <LocaleSelector compact />
@@ -167,7 +150,6 @@ export default function Header({ onMenu }) {
           </div>
         )}
       </header>
-      <PromoStrip />
     </>
   );
 }

@@ -29,15 +29,8 @@ export const SHOP = {
   social: { instagram: '#', facebook: '#' },
 };
 
-// Sample promotions shown on the home page ticker and the Offers page — replace with real ones.
+// Sample promotions shown on the Offers page and the home page — replace with real ones.
 export const OFFERS = [
   { id: 'coating', tag: 'Lens offer', title: 'Free blue-light filter', text: 'Add a blue-light filter to your single-vision lenses at no extra cost.', cta: 'Shop glasses', to: '/glasses' },
   { id: 'bundle', tag: 'Bundle', title: 'Glasses + sunglasses', text: 'Buy a pair of glasses and a pair of sunglasses together and save on the second frame.', cta: 'Shop sunglasses', to: '/sunglasses' },
-];
-
-// Links shown in the dark strip under the header (label, route)
-export const PROMO_LINKS = [
-  { label: 'Upload your prescription — we read it for you', to: '/prescription' },
-  { label: 'Our offers', to: '/offers' },
-  { label: 'Order on WhatsApp in minutes', to: '/help' },
 ];
