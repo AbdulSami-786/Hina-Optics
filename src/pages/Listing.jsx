@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ChevronDown, SlidersHorizontal, X } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
-import { CATEGORIES, COLOUR_FAMILIES, GENDERS, MATERIALS, PRICE_BUCKETS, PRODUCTS, SHAPES, SORTS, filterProducts } from '../lib/catalog';
+import { COLOUR_FAMILIES, GENDERS, MATERIALS, PRICE_BUCKETS, PRODUCTS, SHAPES, SORTS, filterProducts } from '../lib/catalog';
 import { useTitle } from '../lib/useTitle';
 import Button from '../components/ui/Button';
 import ProductCard from '../components/ProductCard';
@@ -13,7 +13,7 @@ const COPY = {
   sunglasses: { title: 'Sunglasses', intro: 'Tinted, mirrored and gradient lenses — add your prescription to any pair.' },
   all: { title: 'All frames', intro: 'Every glasses and sunglasses frame in one place.' },
 };
-const KEYS = ['category', 'gender', 'shape', 'material', 'colour', 'price'];
+const KEYS = ['gender', 'shape', 'material', 'colour', 'price'];
 const PAGE = 12;
 
 function useFilters() {
@@ -62,7 +62,6 @@ function Filters({ f, toggle, base }) {
   const countFor = (key, val) => filterProducts(base, { ...f, [key]: [val] }).length;
   return (
     <div>
-      {CATEGORIES.length > 0 && <Group title="Category">{CATEGORIES.map((c) => <Check key={c} checked={f.category.includes(c)} onChange={() => toggle('category', c)} count={countFor('category', c)}>{c}</Check>)}</Group>}
       <Group title="Gender">{GENDERS.map((g) => <Check key={g} checked={f.gender.includes(g)} onChange={() => toggle('gender', g)} count={countFor('gender', g)}>{g}</Check>)}</Group>
       <Group title="Frame shape">{SHAPES.map((s) => <Check key={s} checked={f.shape.includes(s)} onChange={() => toggle('shape', s)} count={countFor('shape', s)}>{s}</Check>)}</Group>
       <Group title="Colour">

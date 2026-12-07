@@ -16,8 +16,7 @@ const COLOURS = {
   Tortoise: '#7a4420', Gold: '#c9a24a', Grey: '#8a8f98', 'Grey Crystal': '#aab1bb', Honey: '#c9955a', Olive: '#6f6a2a',
   Burgundy: '#5a1a2a', 'Sage Green': '#8da58f', Silver: '#c0c4cc', Gunmetal: '#5b6068', Rose: '#c98b86', Blue: '#2c5fb5',
   White: '#f4f4f4', Purple: '#5a2a5e', 'Brown Fade': '#8a5a3a', 'Navy Silver': '#1c2a55', 'Rose Gold': '#d9a98f',
-  'Light Blue': '#8cb8e0', Lilac: '#c9a8e0', Amber: '#c98a2a', 'Clear Lime': '#dfe9b8', Teal: '#4db6b0', 'Clear Yellow': '#efe9a8',
-  Red: '#c4162c', Brown: '#6b3a33', Pink: '#d98ab0', Multicolour: '#c97a2a', 'Black Gold': '#2b2417', 'Black Silver': '#2b2f36', 'Black Wood': '#4a2c1c',
+  'Light Blue': '#8cb8e0', 'Black Gold': '#2b2417', 'Black Silver': '#2b2f36', 'Black Wood': '#4a2c1c',
 };
 
 // [photo number, type, shape, material, colour, gender]
@@ -84,43 +83,6 @@ const GROUPS = [
 // photos left out on purpose (near-identical duplicate of another photo)
 const SKIP = new Set([3]);
 
-// ---- Photos 108+ (WhatsApp batch of 2026-12-07): category + price come from the shop owner's chat ----
-// Prices are in PKR (converted to the base currency with the fixed rate of 280, so the shop shows round PKR prices).
-// variants: [colour, [photo numbers, front view first]]   (several colours = one product with colour options)
-const pkr = (n) => n / 280;
-const NEW_PRODUCTS = [
-  // Kids frame - PKR 1,350
-  { cat: 'Kids frames', pkr: 1350, gender: 'Kids', shape: 'Rectangle', material: 'Plastic', variants: [['Lilac', [108]], ['Amber', [140]], ['Clear Lime', [159]], ['Teal', [167]], ['Black', [171]], ['Clear Yellow', [170]], ['Brown', [174]]] },
-  { cat: 'Kids frames', pkr: 1350, gender: 'Kids', shape: 'Oval', material: 'Plastic', variants: [['Red', [109]], ['Blue', [169]]] },
-  { cat: 'Kids frames', pkr: 1350, gender: 'Kids', shape: 'Cat-eye', material: 'Plastic', variants: [['Teal', [172]]] },
-  // Men's TR frame, unbreakable - PKR 4,000
-  ...[
-    [110, 'Square', 'Grey'], [112, 'Square', 'Blue'], [113, 'Rectangle', 'Brown'], [117, 'Rectangle', 'Navy Blue'], [120, 'Rectangle', 'Burgundy'],
-    [121, 'Rectangle', 'Grey'], [123, 'Square', 'Grey'], [124, 'Square', 'Navy Blue'], [125, 'Round', 'Blue'], [127, 'Round', 'Purple'],
-    [129, 'Round', 'Multicolour'], [166, 'Square', 'Black'],
-  ].map(([n, shape, colour]) => ({ cat: "Men's TR frames", pkr: 4000, gender: 'Men', shape, material: 'TR', variants: [[colour, [n]]] })),
-  { cat: "Men's TR frames", pkr: 4000, gender: 'Men', shape: 'Round', material: 'TR', variants: [['Tortoise', [116, 133]]] },
-  // Men's rimless - PKR 2,650
-  { cat: "Men's rimless", pkr: 2650, gender: 'Men', shape: 'Pilot', material: 'Metal', variants: [['Silver', [118]]] },
-  { cat: "Men's rimless", pkr: 2650, gender: 'Men', shape: 'Pilot', material: 'Metal', variants: [['Silver', [132]]] },
-  { cat: "Men's rimless", pkr: 2650, gender: 'Men', shape: 'Rectangle', material: 'Metal', variants: [['Gold', [154]], ['Silver', [156]]] },
-  { cat: "Men's rimless", pkr: 2650, gender: 'Men', shape: 'Rectangle', material: 'Metal', variants: [['Brown', [158]], ['Black', [157]]] },
-  { cat: "Men's rimless", pkr: 2650, gender: 'Men', shape: 'Rectangle', material: 'Metal', variants: [['Silver', [155]]] },
-  { cat: "Men's rimless", pkr: 2650, gender: 'Men', shape: 'Rectangle', material: 'Metal', variants: [['Gold', [162]]] },
-  // Ladies' rimless - PKR 2,250
-  { cat: "Ladies' rimless", pkr: 2250, gender: 'Women', shape: 'Oval', material: 'Metal', variants: [['Red', [114]]] },
-  { cat: "Ladies' rimless", pkr: 2250, gender: 'Women', shape: 'Oval', material: 'Metal', variants: [['Gold', [153, 168]]] },
-  { cat: "Ladies' rimless", pkr: 2250, gender: 'Women', shape: 'Oval', material: 'Metal', variants: [['Burgundy', [160]], ['Pink', [165]]] },
-  { cat: "Ladies' rimless", pkr: 2250, gender: 'Women', shape: 'Oval', material: 'Metal', variants: [['Red', [161]]] },
-  { cat: "Ladies' rimless", pkr: 2250, gender: 'Women', shape: 'Oval', material: 'Metal', variants: [['Silver', [163]], ['Purple', [164]]] },
-];
-const NEW_DESC = {
-  'Kids frames': 'Lightweight, comfortable frame made for children, ready for your child\u2019s prescription. Add lenses at checkout or order the frame only.',
-  "Men's TR frames": 'Lightweight, unbreakable TR frame that stays comfortable all day. Add lenses at checkout or order the frame only.',
-  "Men's rimless": 'Light rimless frame with a clean, minimal look. Add lenses at checkout or order the frame only.',
-  "Ladies' rimless": 'Light, elegant rimless frame. Add lenses at checkout or order the frame only.',
-};
-
 const DESC = {
   glasses: 'Lightweight, comfortable frame with a clear lens, ready for your prescription. Add lenses at checkout or order the frame only.',
   sunglasses: 'UV400 tinted sunglasses with a comfortable all-day fit. Wear them as shown, or add lenses made to your prescription.',
@@ -150,17 +112,9 @@ for (const r of ROWS) {
   if (!COLOURS[r[4]]) throw new Error(`unknown colour ${r[4]} (photo ${r[0]})`);
   draft.push({ order: r[0], row: r, variants: [{ name: r[4], frame: COLOURS[r[4]], lens: null, images: [img(r[0])] }] });
 }
-for (const np of NEW_PRODUCTS) {
-  const variants = np.variants.map(([colour, photos]) => {
-    if (!COLOURS[colour]) throw new Error(`unknown colour ${colour}`);
-    photos.forEach((n) => { if (used.has(n)) throw new Error(`photo ${n} used twice`); used.add(n); });
-    return { name: colour, frame: COLOURS[colour], lens: null, images: photos.map(img) };
-  });
-  draft.push({ order: Math.min(...np.variants.flatMap((v) => v[1])), row: [0, 'glasses', np.shape, np.material, '', np.gender], variants, extra: { category: np.cat, price: pkr(np.pkr), description: NEW_DESC[np.cat] } });
-}
 draft.sort((a, b) => a.order - b.order);
 
-const products = draft.map(({ row: [, type, shape, material, , gender], variants, extra }, i) => ({
+const products = draft.map(({ row: [, type, shape, material, , gender], variants }, i) => ({
   id: `ho-${pad(i + 1)}`,
   name: `HO ${pad(i + 1)}`,
   type,
@@ -170,14 +124,11 @@ const products = draft.map(({ row: [, type, shape, material, , gender], variants
   shape,
   material,
   price: PRICE[type],
-  badge: extra ? 'New' : null,
+  badge: i < 12 ? 'New' : null,
   description: DESC[type],
   variants,
-  ...extra,
 }));
 
-// newest products first (ids stay as they are, so links and saved baskets keep working); the sort is stable
-products.sort((a, b) => (b.badge === 'New') - (a.badge === 'New'));
 fs.writeFileSync('src/data/extra-products.json', JSON.stringify(products, null, 1));
 const count = (t) => products.filter((p) => p.type === t).length;
 console.log(`${products.length} products written (${count('glasses')} glasses, ${count('sunglasses')} sunglasses, ${products.reduce((a, p) => a + p.variants.length, 0)} colour options)`);

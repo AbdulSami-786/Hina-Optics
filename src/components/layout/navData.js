@@ -1,8 +1,7 @@
-import { CATEGORIES, GENDERS, MATERIALS, SHAPES } from '../../lib/catalog';
+import { GENDERS, MATERIALS, SHAPES } from '../../lib/catalog';
 
 const frameMenu = (base, label) => ({
   columns: [
-    ...(base === '/glasses' && CATEGORIES.length ? [{ title: 'Shop by category', links: CATEGORIES.map((c) => [c, `${base}?category=${encodeURIComponent(c)}`]) }] : []),
     { title: 'Shop by gender', links: [...GENDERS.map((g) => [g, `${base}?gender=${g}`]), [`All ${label}`, base]] },
     { title: 'Shop by shape', links: SHAPES.map((s) => [s, `${base}?shape=${encodeURIComponent(s)}`]) },
     { title: 'Shop by material', links: [...MATERIALS.map((m) => [m, `${base}?material=${m}`]), ['Newest', `${base}?sort=new`], ['Price: low to high', `${base}?sort=low`]] },
