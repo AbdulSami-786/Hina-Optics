@@ -170,12 +170,14 @@ const products = draft.map(({ row: [, type, shape, material, , gender], variants
   shape,
   material,
   price: PRICE[type],
-  badge: i < 12 ? 'New' : null,
+  badge: extra ? 'New' : null,
   description: DESC[type],
   variants,
   ...extra,
 }));
 
+// newest products first (ids stay as they are, so links and saved baskets keep working); the sort is stable
+products.sort((a, b) => (b.badge === 'New') - (a.badge === 'New'));
 fs.writeFileSync('src/data/extra-products.json', JSON.stringify(products, null, 1));
 const count = (t) => products.filter((p) => p.type === t).length;
 console.log(`${products.length} products written (${count('glasses')} glasses, ${count('sunglasses')} sunglasses, ${products.reduce((a, p) => a + p.variants.length, 0)} colour options)`);
