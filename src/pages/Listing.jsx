@@ -111,8 +111,8 @@ export default function Listing({ type = 'glasses' }) {
         </header>
 
         <div className="sticky top-[68px] z-20 -mx-4 mb-5 flex items-center justify-between gap-3 border-b border-line bg-bg/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
-          <Button variant="soft" size="sm" onClick={() => setDrawer(true)} className="lg:hidden"><SlidersHorizontal className="h-4 w-4" />Filters{active.length ? ` (${active.length})` : ''}</Button>
-          <p className="hidden text-sm text-muted lg:block" aria-live="polite"><strong className="text-ink">{list.length}</strong> {list.length === 1 ? 'frame' : 'frames'}</p>
+          <Button variant="soft" size="sm" onClick={() => setDrawer(true)}><SlidersHorizontal className="h-4 w-4" />Filters{active.length ? ` (${active.length})` : ''}</Button>
+          <p className="hidden text-sm text-muted sm:block" aria-live="polite"><strong className="text-ink">{list.length}</strong> {list.length === 1 ? 'frame' : 'frames'}</p>
           <label className="flex min-w-0 items-center gap-2 text-sm">
             <span className="hidden font-semibold sm:inline">Sort by</span>
             <select value={f.sort} onChange={(e) => setSort(e.target.value)} className="field h-10 w-auto min-w-0 max-w-full pr-8 text-sm font-medium sm:min-w-44">
@@ -121,13 +121,7 @@ export default function Listing({ type = 'glasses' }) {
           </label>
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-[17rem_1fr]">
-          <aside className="hidden lg:block" aria-label="Filters">
-            <div className="sticky top-[168px] max-h-[calc(100dvh-190px)] overflow-y-auto pr-2">
-              <div className="flex items-center justify-between border-b border-line pb-3"><h2 className="text-lg font-bold">Filters</h2>{active.length > 0 && <button type="button" onClick={clear} className="text-sm font-semibold text-gold-strong hover:underline">Clear all</button>}</div>
-              <Filters f={f} toggle={toggle} base={base} />
-            </div>
-          </aside>
+        <div>
 
           <section aria-label="Products">
             {active.length > 0 && (
@@ -141,7 +135,7 @@ export default function Listing({ type = 'glasses' }) {
 
             {list.length ? (
               <>
-                <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
+                <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
                   {list.slice(0, show).map((p, i) => <ProductCard key={p.id} product={p} priority={i < 4} />)}
                 </div>
                 {show < list.length && (
@@ -173,9 +167,9 @@ export default function Listing({ type = 'glasses' }) {
       </div>
 
       {drawer && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
+        <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Filters">
           <button type="button" aria-label="Close filters" onClick={() => setDrawer(false)} className="fade-in absolute inset-0 bg-black/55" />
-          <div className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-3xl bg-bg shadow-2xl" style={{ animation: 'slide-in-up .3s cubic-bezier(.22,1,.36,1)' }}>
+          <div className="filter-panel absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-3xl bg-bg shadow-2xl lg:inset-y-0 lg:left-0 lg:right-auto lg:max-h-none lg:w-[24rem] lg:rounded-none lg:rounded-r-3xl">
             <div className="flex items-center justify-between border-b border-line px-5 py-4"><h2 className="text-lg font-bold">Filters</h2><button type="button" onClick={() => setDrawer(false)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-full hover:bg-surface"><X className="h-5 w-5" /></button></div>
             <div className="flex-1 overflow-y-auto overscroll-contain px-5"><Filters f={f} toggle={toggle} base={base} /></div>
             <div className="flex gap-3 border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">

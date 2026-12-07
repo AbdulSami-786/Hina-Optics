@@ -112,3 +112,6 @@ img { max-width: 100%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.filter-panel { animation: slide-in-up .3s cubic-bezier(.22,1,.36,1); }
+@media (min-width: 1024px) { .filter-panel { animation-name: slide-in-left; } }
