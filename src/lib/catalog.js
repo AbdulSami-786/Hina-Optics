@@ -10,7 +10,9 @@ export const img = (base, small = false) => `${base}${small ? '-sm' : ''}.webp`;
 
 // filter / menu options only list what the shop really has
 const present = (key, order) => order.filter((x) => PRODUCTS.some((p) => p[key] === x));
-export const GENDERS = present('gender', ['Men', 'Women', 'Unisex']);
+export const GENDERS = present('gender', ['Men', 'Women', 'Kids', 'Unisex']);
+// frame categories the shop sells under (older frames only carry the generic 'Eyewear')
+export const CATEGORIES = [...new Set(PRODUCTS.map((p) => p.category))].filter((c) => c && c !== 'Eyewear');
 export const SHAPES = present('shape', ['Round', 'Square', 'Rectangle', 'Oval', 'Cat-eye', 'Pilot', 'Geometric']);
 export const MATERIALS = [...new Set(PRODUCTS.map((p) => p.material))];
 
@@ -56,6 +58,7 @@ export function filterProducts(list, f) {
       const hay = [p.name, p.brand, p.category, p.shape, p.material, p.gender, p.type, ...p.variants.map((v) => v.name)].join(' ').toLowerCase();
       if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
     }
+    if (f.category?.length && !f.category.includes(p.category)) return false;
     if (f.gender?.length && !f.gender.includes(p.gender) && p.gender !== 'Unisex') return false;
     if (f.shape?.length && !f.shape.includes(p.shape)) return false;
     if (f.material?.length && !f.material.includes(p.material)) return false;
