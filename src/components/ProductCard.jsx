@@ -37,7 +37,10 @@ export default function ProductCard({ product: p, priority = false }) {
         <h3 className="truncate text-base font-bold"><Link to={to} className="hover:text-gold-strong">{p.name}</Link></h3>
         <p className="truncate text-[0.8125rem] uppercase tracking-wide text-muted">{p.shape} · {p.material}</p>
         <div className="mt-2 flex items-center justify-between gap-2">
-          <Price amount={p.price} className="text-base font-bold" />
+          <span className="flex flex-wrap items-baseline gap-x-2">
+            <Price amount={p.price} className="text-base font-bold" />
+            {p.oldPrice > p.price && <Price amount={p.oldPrice} className="text-sm text-muted line-through" />}
+          </span>
           <div className="flex items-center gap-1.5" role="group" aria-label="Colours">
             {shown.map((s, i) => <Swatch key={s.name + i} frame={s.frame} lens={s.lens} size={15} active={i === vi} label={s.name} onClick={() => setVi(i)} />)}
             {p.variants.length > shown.length && <span className="text-xs text-muted">+{p.variants.length - shown.length}</span>}

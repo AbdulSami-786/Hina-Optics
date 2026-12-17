@@ -10,7 +10,7 @@ export const img = (base, small = false) => `${base}${small ? '-sm' : ''}.webp`;
 
 // filter / menu options only list what the shop really has
 const present = (key, order) => order.filter((x) => PRODUCTS.some((p) => p[key] === x));
-export const GENDERS = present('gender', ['Men', 'Women', 'Unisex']);
+export const GENDERS = present('gender', ['Men', 'Women', 'Kids', 'Unisex']);
 export const SHAPES = present('shape', ['Round', 'Square', 'Rectangle', 'Oval', 'Cat-eye', 'Pilot', 'Geometric']);
 export const MATERIALS = [...new Set(PRODUCTS.map((p) => p.material))];
 
@@ -53,7 +53,7 @@ export function filterProducts(list, f) {
   let out = list.filter((p) => {
     if (f.q) {
       const q = f.q.toLowerCase();
-      const hay = [p.name, p.brand, p.category, p.shape, p.material, p.gender, p.type, ...p.variants.map((v) => v.name)].join(' ').toLowerCase();
+      const hay = [p.name, p.brand, p.category, p.shape, p.material, p.gender, p.type, p.style, ...p.variants.map((v) => v.name)].join(' ').toLowerCase();
       if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
     }
     if (f.gender?.length && !f.gender.includes(p.gender) && p.gender !== 'Unisex') return false;

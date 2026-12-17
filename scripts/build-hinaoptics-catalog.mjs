@@ -10,17 +10,39 @@ import fs from 'fs';
 // Every frame is priced in the base currency (USD). 4.4643 is shown as exactly PKR 1,250 (see fixedRates in src/config.js).
 // TODO: replace with the real prices — set PRICE per type here, or add a price to a row.
 const PRICE = { glasses: 4.464285714285714, sunglasses: 3099 / 280 }; // sunglasses = PKR 3,099
+// Ladies rimless range: PKR 3,350 crossed out, PKR 2,250 after the discount (shown as exactly that to visitors in Pakistan).
+const RIMLESS = { price: 2250 / 280, oldPrice: 3350 / 280, badge: 'Sale', style: 'Rimless', desc: 'Lightweight ladies rimless frame: no rim around the lenses, so it looks almost invisible on the face. Ready for your prescription. Add lenses at checkout or order the frame only.' };
+
+// Men's rimless range: PKR 2,650.
+const MENS_RIMLESS = { price: 2650 / 280, badge: 'New', style: 'Rimless', desc: 'Lightweight men\'s rimless frame: no rim around the lenses for a clean, modern look. Ready for your prescription. Add lenses at checkout or order the frame only.' };
+
+// Ladies frames: PKR 1,800.
+const LADIES = { price: 1800 / 280, badge: 'New', desc: 'Stylish ladies frame with a lightweight, comfortable fit. Ready for your prescription. Add lenses at checkout or order the frame only.' };
+
+// Men's metal frames: PKR 2,500.
+const MENS_METAL = { price: 2500 / 280, badge: 'New', desc: 'Strong, lightweight men\'s metal frame with adjustable nose pads for a comfortable all-day fit. Ready for your prescription. Add lenses at checkout or order the frame only.' };
+
+// Ladies premium acetate frames: PKR 6,500. Listed under Hina Optics only: the printed designer marks on the photos are removed
+// (see CLEAN_LENS in frame_hinaoptics.py) and no designer names are used in names or descriptions.
+const LADIES_PREMIUM = { price: 6500 / 280, badge: 'New', desc: 'Premium ladies acetate frame with a glossy finish and a flattering shape. Ready for your prescription. Add lenses at checkout or order the frame only.' };
+
+// Men's premium acetate frames: PKR 6,500. Same rule as the ladies premium range: Hina Optics only, no designer names, printed marks
+// removed from the photos.
+const MENS_PREMIUM = { price: 6500 / 280, badge: 'New', desc: 'Premium men\'s acetate frame with a solid, glossy finish and a confident shape. Ready for your prescription. Add lenses at checkout or order the frame only.' };
+
+// Kids metal frames: PKR 1,350.
+const KIDS = { price: 1350 / 280, badge: 'New', desc: 'Light, flexible kids metal frame with soft nose pads for a comfortable all-day fit. Ready for your child\'s prescription. Add lenses at checkout or order the frame only.' };
 
 const COLOURS = {
   'Navy Blue': '#1f2f5c', 'Green Fade': '#3f8f2f', Black: '#15171b', 'Dark Green': '#1f3d2b', 'Crystal Clear': '#e3e8ee',
   Tortoise: '#7a4420', Gold: '#c9a24a', Grey: '#8a8f98', 'Grey Crystal': '#aab1bb', Honey: '#c9955a', Olive: '#6f6a2a',
   Burgundy: '#5a1a2a', 'Sage Green': '#8da58f', Silver: '#c0c4cc', Gunmetal: '#5b6068', Rose: '#c98b86', Blue: '#2c5fb5',
   White: '#f4f4f4', Purple: '#5a2a5e', 'Brown Fade': '#8a5a3a', 'Navy Silver': '#1c2a55', 'Rose Gold': '#d9a98f',
-  'Light Blue': '#8cb8e0', 'Black Gold': '#2b2417', 'Black Silver': '#2b2f36', 'Black Wood': '#4a2c1c',
+  'Light Blue': '#8cb8e0', Pink: '#e6a3b5', 'Black Fade': '#2b2f36', 'Black White': '#1a1a1a', 'Teal Orange': '#c9772a', Lilac: '#c6a6dc', Brown: '#9a6a3a', 'Aqua Clear': '#bfe3e3', 'Brown Gold': '#6a3a2a', 'Red Gold': '#b3283a', Red: '#c0262d', 'Silver Red': '#b02a45', 'Black Gold': '#2b2417', 'Black Silver': '#2b2f36', 'Black Wood': '#4a2c1c',
 };
 
 // [photo number, type, shape, material, colour, gender]
-const G = 'glasses', S = 'sunglasses', P = 'Plastic', M = 'Metal', U = 'Unisex', F = 'Women', N = 'Men';
+const G = 'glasses', S = 'sunglasses', P = 'Plastic', M = 'Metal', U = 'Unisex', F = 'Women', N = 'Men', K = 'Kids';
 const ROWS = [
   [1, G, 'Rectangle', P, 'Navy Blue', U], [2, G, 'Rectangle', P, 'Navy Blue', U], [3, G, 'Rectangle', P, 'Navy Blue', U],
   [4, G, 'Square', P, 'Green Fade', U], [5, G, 'Rectangle', P, 'Black', U], [6, G, 'Rectangle', P, 'Dark Green', U],
@@ -58,6 +80,43 @@ const ROWS = [
   [100, G, 'Geometric', M, 'Gold', U], [101, S, 'Square', P, 'Tortoise', F], [102, G, 'Rectangle', P, 'Tortoise', U],
   [103, S, 'Square', P, 'Tortoise', N], [104, G, 'Rectangle', P, 'Black', U], [105, G, 'Rectangle', P, 'Black', U],
   [106, G, 'Rectangle', P, 'Crystal Clear', U], [107, S, 'Cat-eye', P, 'Honey', F],
+  // ladies rimless (photos added 2026-12-16)
+  [108, G, 'Oval', M, 'Rose Gold', F], [109, G, 'Oval', M, 'Purple', F], [110, G, 'Oval', M, 'Burgundy', F],
+  [111, G, 'Rectangle', M, 'Silver', F], [112, G, 'Round', M, 'Pink', F], [113, G, 'Round', M, 'Silver Red', F],
+  [114, G, 'Round', M, 'Burgundy', F],
+  // kids metal frames (photos added 2026-12-16; 123 is a second photo of 119)
+  [115, G, 'Oval', M, 'Brown Gold', K], [116, G, 'Round', M, 'Silver', K], [117, G, 'Oval', M, 'Blue', K],
+  [118, G, 'Oval', M, 'Black Gold', K], [119, G, 'Oval', M, 'Navy Silver', K], [120, G, 'Oval', M, 'Red Gold', K],
+  [121, G, 'Geometric', M, 'Black Silver', K], [122, G, 'Oval', M, 'Red', K],
+  // kids plastic frames (131 is an exact copy of 130, left out)
+  [124, G, 'Oval', P, 'Red', K], [125, G, 'Rectangle', P, 'Lilac', K], [126, G, 'Oval', P, 'Light Blue', K],
+  [127, G, 'Rectangle', P, 'Brown', K], [128, G, 'Rectangle', P, 'Black', K], [129, G, 'Rectangle', P, 'Crystal Clear', K],
+  [130, G, 'Oval', P, 'Navy Blue', K], [132, G, 'Rectangle', P, 'Aqua Clear', K], [133, G, 'Oval', P, 'Black', K],
+  // men's rimless (137 is an exact copy of 136, left out)
+  [134, G, 'Rectangle', M, 'Gold', N], [135, G, 'Rectangle', M, 'Brown', N], [136, G, 'Pilot', M, 'Silver', N],
+  [138, G, 'Pilot', M, 'Gold', N], [139, G, 'Rectangle', M, 'Black', N],
+  // ladies frames (143 and 145 are acetate/plastic frames with metal bridge + arms)
+  [140, G, 'Cat-eye', M, 'Red Gold', F], [141, G, 'Cat-eye', M, 'Black White', F], [142, G, 'Rectangle', M, 'Gold', F],
+  [143, G, 'Round', P, 'Tortoise', F], [144, G, 'Oval', M, 'Brown Gold', F], [145, G, 'Round', P, 'Teal Orange', F],
+  // men's metal (full-rim and half-rim)
+  [146, G, 'Rectangle', M, 'Navy Blue', N], [147, G, 'Rectangle', M, 'Black', N], [148, G, 'Rectangle', M, 'Navy Blue', N],
+  [149, G, 'Rectangle', M, 'Black', N], [150, G, 'Rectangle', M, 'Black', N], [151, G, 'Rectangle', M, 'Navy Blue', N],
+  [152, G, 'Rectangle', M, 'Black', N], [153, G, 'Rectangle', M, 'Navy Blue', N], [154, G, 'Rectangle', M, 'Gold', N],
+  [155, G, 'Rectangle', M, 'Navy Blue', N], [156, G, 'Rectangle', M, 'Gold', N], [157, G, 'Rectangle', M, 'Gold', N],
+  // ladies premium acetate (163 + 164 are the same frame in two colours)
+  [158, G, 'Rectangle', P, 'Black', F], [159, G, 'Rectangle', P, 'Burgundy', F], [160, G, 'Square', P, 'Black', F],
+  [161, G, 'Rectangle', P, 'Black', F], [162, G, 'Cat-eye', P, 'Tortoise', F], [163, G, 'Cat-eye', P, 'Tortoise', F],
+  [164, G, 'Cat-eye', P, 'Black', F],
+  // men's premium acetate (photos 165-189)
+  [165, G, 'Square', P, 'Black', N], [166, G, 'Rectangle', P, 'Grey Crystal', N], [167, G, 'Square', P, 'Black', N],
+  [168, G, 'Square', P, 'Tortoise', N], [169, G, 'Square', P, 'Black', N], [170, G, 'Square', P, 'Black', N],
+  [171, G, 'Rectangle', P, 'Olive', N], [172, G, 'Rectangle', P, 'Black', N], [173, G, 'Round', P, 'Black', N],
+  [174, G, 'Rectangle', P, 'Burgundy', N], [175, G, 'Rectangle', P, 'Black Fade', N], [176, G, 'Square', P, 'Black', N],
+  [177, G, 'Square', P, 'Blue', N], [178, G, 'Rectangle', P, 'Black', N], [179, G, 'Rectangle', P, 'Black', N],
+  [180, G, 'Rectangle', P, 'Brown', N], [181, G, 'Rectangle', P, 'Black', N], [182, G, 'Pilot', P, 'Black', N],
+  [183, G, 'Pilot', P, 'Black', N], [184, G, 'Square', P, 'Tortoise', N], [185, G, 'Rectangle', P, 'Purple', N],
+  [186, G, 'Geometric', P, 'Black', N], [187, G, 'Square', P, 'Grey Crystal', N], [188, G, 'Rectangle', P, 'Black Fade', N],
+  [189, G, 'Rectangle', P, 'Blue', N],
 ];
 
 const LENS = { Grey: '#7c828c', Sand: '#d9c08a', Blue: '#8cc3ee', Amber: '#c98a2a', Black: '#1a1a1a', Champagne: '#b9aa95', 'Blue Gradient': '#7f93b8', 'Brown Gradient': '#8a5a3a' };
@@ -79,9 +138,44 @@ const GROUPS = [
   { first: 91, variants: [['Black', [91, 17]]] },
   { first: 45, variants: [['Black', [45]], ['Silver', [46]]] },
   { first: 84, variants: [['Silver', [84, 87]]] },
+  // ladies rimless: one product each (112 + 114 are the same frame in two colours); `...RIMLESS` sets price, old price, badge, description
+  { first: 108, ...RIMLESS, variants: [['Rose Gold', [108]]] },
+  { first: 109, ...RIMLESS, variants: [['Purple', [109]], ['Burgundy', [110]]] }, // same frame in two colours
+  { first: 111, ...RIMLESS, variants: [['Silver', [111]]] },
+  { first: 112, ...RIMLESS, variants: [['Pink', [112]], ['Burgundy', [114]]] },
+  { first: 113, ...RIMLESS, variants: [['Silver Red', [113]]] },
+  // kids metal
+  { first: 115, ...KIDS, variants: [['Brown Gold', [115]]] },
+  { first: 116, ...KIDS, variants: [['Silver', [116]]] },
+  { first: 117, ...KIDS, variants: [['Blue', [117]]] },
+  { first: 118, ...KIDS, variants: [['Black Gold', [118]]] },
+  { first: 119, ...KIDS, variants: [['Navy Silver', [119, 123]]] },
+  { first: 120, ...KIDS, variants: [['Red Gold', [120]]] },
+  { first: 121, ...KIDS, variants: [['Black Silver', [121]]] },
+  { first: 122, ...KIDS, variants: [['Red', [122]]] },
+  // kids plastic
+  ...[[124, 'Red'], [125, 'Lilac'], [126, 'Light Blue'], [127, 'Brown'], [128, 'Black'], [129, 'Crystal Clear'], [130, 'Navy Blue'], [132, 'Aqua Clear'], [133, 'Black']]
+    .map(([n, colour]) => ({ first: n, ...KIDS, variants: [[colour, [n]]] })),
+  // men's rimless: H3-264, H3-267 (brown + black), H3-262 pilot (silver + gold)
+  { first: 134, ...MENS_RIMLESS, variants: [['Gold', [134]]] },
+  { first: 135, ...MENS_RIMLESS, variants: [['Brown', [135]], ['Black', [139]]] },
+  { first: 136, ...MENS_RIMLESS, variants: [['Silver', [136]], ['Gold', [138]]] },
+  // ladies frames
+  ...[[140, 'Red Gold'], [141, 'Black White'], [142, 'Gold'], [143, 'Tortoise'], [144, 'Brown Gold'], [145, 'Teal Orange']]
+    .map(([n, colour]) => ({ first: n, ...LADIES, variants: [[colour, [n]]] })),
+  // men's metal; half-rim frames are tagged so they can be found by search
+  ...[[146, 'Navy Blue', 1], [147, 'Black'], [148, 'Navy Blue', 1], [149, 'Black'], [150, 'Black'], [151, 'Navy Blue', 1],
+    [152, 'Black'], [153, 'Navy Blue'], [154, 'Gold'], [155, 'Navy Blue'], [156, 'Gold', 1], [157, 'Gold', 1]]
+    .map(([n, colour, half]) => ({ first: n, ...MENS_METAL, ...(half && { style: 'Half-rim' }), variants: [[colour, [n]]] })),
+  // ladies premium acetate
+  ...[[158, 'Black'], [159, 'Burgundy'], [160, 'Black'], [161, 'Black'], [162, 'Tortoise']]
+    .map(([n, colour]) => ({ first: n, ...LADIES_PREMIUM, variants: [[colour, [n]]] })),
+  { first: 163, ...LADIES_PREMIUM, variants: [['Tortoise', [163]], ['Black', [164]]] },
+  // men's premium acetate, one product per photo
+  ...ROWS.filter((r) => r[0] >= 165 && r[0] <= 189).map((r) => ({ first: r[0], ...MENS_PREMIUM, variants: [[r[4], [r[0]]]] })),
 ];
 // photos left out on purpose (near-identical duplicate of another photo)
-const SKIP = new Set([3]);
+const SKIP = new Set([3, 131, 137]);
 
 const DESC = {
   glasses: 'Lightweight, comfortable frame with a clear lens, ready for your prescription. Add lenses at checkout or order the frame only.',
@@ -105,16 +199,16 @@ for (const g of GROUPS) {
     photos.forEach((n) => { if (used.has(n)) throw new Error(`photo ${n} used twice`); used.add(n); });
     return { name: lens ? `${colour} / ${lens} lens` : colour, frame: COLOURS[colour], lens: lens ? LENS[lens] : null, images: photos.map(img) };
   });
-  draft.push({ order: Math.min(...g.variants.flatMap((v) => v[1])), row: row(g.first), variants });
+  draft.push({ order: Math.min(...g.variants.flatMap((v) => v[1])), row: row(g.first), variants, extra: g });
 }
 for (const r of ROWS) {
   if (used.has(r[0])) continue;
   if (!COLOURS[r[4]]) throw new Error(`unknown colour ${r[4]} (photo ${r[0]})`);
-  draft.push({ order: r[0], row: r, variants: [{ name: r[4], frame: COLOURS[r[4]], lens: null, images: [img(r[0])] }] });
+  draft.push({ order: r[0], row: r, extra: {}, variants: [{ name: r[4], frame: COLOURS[r[4]], lens: null, images: [img(r[0])] }] });
 }
 draft.sort((a, b) => a.order - b.order);
 
-const products = draft.map(({ row: [, type, shape, material, , gender], variants }, i) => ({
+const products = draft.map(({ row: [, type, shape, material, , gender], variants, extra }, i) => ({
   id: `ho-${pad(i + 1)}`,
   name: `HO ${pad(i + 1)}`,
   type,
@@ -123,9 +217,11 @@ const products = draft.map(({ row: [, type, shape, material, , gender], variants
   brand: 'Hina Optics',
   shape,
   material,
-  price: PRICE[type],
-  badge: i < 12 ? 'New' : null,
-  description: DESC[type],
+  ...(extra.style && { style: extra.style }),
+  price: extra.price ?? PRICE[type],
+  ...(extra.oldPrice && { oldPrice: extra.oldPrice }),
+  badge: extra.badge ?? (i < 12 ? 'New' : null),
+  description: extra.desc ?? DESC[type],
   variants,
 }));
 

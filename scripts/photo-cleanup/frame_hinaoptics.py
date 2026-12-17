@@ -33,6 +33,19 @@ LOGO_W = 0.15              # logo width as a share of W
 # photos whose logo can't be found automatically: index -> (x0, y0, x1, y1) as fractions of the photo
 LOGO_OVERRIDE = {}
 
+# photos on a light grey backdrop that must NOT be cut out (rimless frames: the cut-out would erase the clear lenses);
+# the backdrop is just levelled to white instead. 0-based index = photo number - 1.
+NO_CUTOUT = set(range(133, 139))
+
+# photos of frames that carry a printed brand mark on the lens (photos 158-189): after the cut-out, the lenses are made pure white,
+# only the temples seen through them are kept, and any loose mark (logo / text) that isn't attached to the frame is dropped.
+CLEAN_LENS = set(range(157, 189))
+# frames whose lower rim is clear / graded (not a closed ring), so the colour method can't find the lens: here the bluish backdrop
+# is divided out instead (backdrop and lens haze both become white) and small dark marks away from the frame are dropped.
+NORMALIZE = {164, 170, 174, 187}
+# extra boxes (x0, y0, x1, y1 as fractions of the photo) wiped to white after normalising, for marks stuck to the frame
+NORM_ERASE = {164: (0.115, 0.445, 0.27, 0.68)}
+
 
 def whiteness(rgb):
     return rgb.min(2)
@@ -127,6 +140,67 @@ def subject_mask(rgb):
     return cv2.GaussianBlur(m, (0, 0), 1.2)
 
 
+def clean_lenses(rgb, m):
+    """m = rembg cut-out mask. Rebuild it from colour: keep only pixels clearly different from the backdrop (the frame and the
+    temples seen through the lens), so lens haze and printed marks vanish. Small loose bits (logo / text) are dropped."""
+    h, w = m.shape
+    lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB).astype(np.float32)
+    outside = cv2.dilate((m > 0.5).astype(np.uint8), np.ones((31, 31), np.uint8)) == 0
+    bg = np.median(lab[outside], axis=0)
+    dist = np.sqrt(((lab - bg) ** 2).sum(2))
+    # only inside the cut-out's outline (leaves out the reflection on the table), then an opening wide enough to erase thin
+    # strokes (printed brand marks) while the rim and the temples are much thicker and survive
+    silhouette = cv2.dilate((m > 0.5).astype(np.uint8), np.ones((15, 15), np.uint8))
+    core = ((dist > 62) & (silhouette > 0)).astype(np.uint8)
+    ell = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+    core = cv2.morphologyEx(core, cv2.MORPH_OPEN, ell(max(3, round(0.008 * w))))
+    n, comp, st, _ = cv2.connectedComponentsWithStats(core)
+    main = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+    near = cv2.dilate((comp == main).astype(np.uint8), np.ones((5, 5), np.uint8))
+    keep = np.zeros_like(core)
+    for k in range(1, n):
+        x, y, bw, bh, a = st[k]
+        # keep the frame itself and long thin bits attached to it (temples); drop small islands (printed marks)
+        if k == main or (a > 0.002 * h * w and (near[comp == k].any() or max(bw, bh) > 0.12 * w)):
+            keep[comp == k] = 1
+    # lens interiors = the holes inside the (gap-sealed) frame; the cut-out's own clean outline is used everywhere else, so the
+    # rim keeps its shiny highlights and smooth edges while the lens haze is removed
+    sealed = cv2.morphologyEx(keep, cv2.MORPH_CLOSE, ell(max(7, round(0.02 * w))))
+    pad = np.pad(1 - sealed, 1, constant_values=1).astype(np.uint8)
+    ff = pad.copy()
+    cv2.floodFill(ff, np.zeros((h + 4, w + 4), np.uint8), (0, 0), 2)
+    inner = ((ff[1:-1, 1:-1] != 2) & (sealed == 0)).astype(np.uint8)
+    lens = cv2.erode(inner, ell(5))
+    final = np.maximum(keep.astype(np.float32), ((m > 0.5) & (lens == 0)).astype(np.float32))
+    final = cv2.morphologyEx(final, cv2.MORPH_CLOSE, ell(5))
+    return cv2.GaussianBlur(final, (0, 0), 1.0)
+
+
+def normalize_clean(rgb, m, erase_box=None):
+    """returns an RGB picture on pure white: backdrop (and the haze seen through the lens) divided out, small printed marks removed"""
+    h, w = m.shape
+    outside = (cv2.dilate((m > 0.5).astype(np.uint8), np.ones((41, 41), np.uint8)) == 0).astype(np.float32)
+    f = rgb.astype(np.float32)
+    k = (0, 0)
+    num = cv2.GaussianBlur(f * outside[..., None], k, 45)
+    den = cv2.GaussianBlur(outside, k, 45)[..., None]
+    bgmap = num / np.maximum(den, 1e-3)
+    bgmap = np.where(den < 0.02, f.reshape(-1, 3).mean(0), bgmap)
+    norm = np.clip(f / np.maximum(bgmap, 1.0) * 252, 0, 255)
+    silhouette = cv2.GaussianBlur(cv2.dilate((m > 0.5).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32), k, 2)
+    norm = norm * silhouette[..., None] + 255 * (1 - silhouette[..., None])
+    dark = (norm.min(2) < 150).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(dark, np.ones((5, 5), np.uint8)))
+    big = [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] > 0.004 * h * w or max(st[i, cv2.CC_STAT_WIDTH], st[i, cv2.CC_STAT_HEIGHT]) > 0.15 * w]
+    drop = (dark > 0) & ~np.isin(lab, big)
+    drop = cv2.dilate(drop.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+    norm[drop] = 255
+    if erase_box:
+        a, b, c, d = erase_box
+        norm[int(b * h):int(d * h), int(a * w):int(c * w)] = 255
+    return norm.astype(np.uint8)
+
+
 def whiten(rgb):
     """level the near-white backdrop to pure white; keep the soft shadow / reflection under the frame"""
     f = rgb.astype(np.float32)
@@ -203,7 +277,14 @@ def main():
     if debug:
         os.makedirs(DEBUG, exist_ok=True)
     logo = Image.open(LOGO).convert("RGBA")
-    files = sorted(f for f in os.listdir(SRC) if f.lower().endswith((".jpg", ".jpeg", ".png")))
+    # output number = position in this list. The original WhatsApp photos (001-107) come first, in name order; photos added later
+    # follow in the order given in photo-order.txt (then any unlisted ones, by name), so adding photos never renumbers old ones.
+    # To frame only some:  python scripts/photo-cleanup/frame_hinaoptics.py 123 124 ...  (0-based = number - 1)
+    names = [f for f in os.listdir(SRC) if f.lower().endswith((".jpg", ".jpeg", ".png"))]
+    listed = [l.strip() for l in open(os.path.join(HERE, "photo-order.txt"), encoding="utf-8") if l.strip() and not l.startswith("#")]
+    # the 107 original photos are the "WhatsApp Image 2026-11-25 ..." ones; everything newer is numbered by photo-order.txt
+    files = sorted(f for f in names if f.startswith("WhatsApp Image 2026-11-25") and f not in listed) + [f for f in listed if f in names]
+    files += sorted(f for f in names if f not in files)
     for i, f in enumerate(files):
         if only and i not in only:
             continue
@@ -215,14 +296,19 @@ def main():
         else:
             box = find_logo(rgb)
         lmask = logo_mask(rgb, box) if box else None
-        grey = has_grey_backdrop(rgb)
+        grey = has_grey_backdrop(rgb) and i not in NO_CUTOUT
         status = "logo " + ("none" if box is None else "ok") + (" +cutout" if grey else "")
         if grey:
             # the logo (if any) is erased on the cut-out, so it can't leak into the mask
             m = subject_mask(erase(rgb, lmask, 128) if box else rgb)
             if box:
                 m[lmask] = 0
-            rgb = (rgb * m[..., None] + 255 * (1 - m[..., None])).astype(np.uint8)
+            if i in NORMALIZE:
+                rgb = normalize_clean(rgb, m, NORM_ERASE.get(i))
+            else:
+                if i in CLEAN_LENS:
+                    m = clean_lenses(rgb, m)
+                rgb = (rgb * m[..., None] + 255 * (1 - m[..., None])).astype(np.uint8)
         elif box:
             rgb = erase(rgb, lmask, 255)
         rgb = sweep_specks(whiten(rgb))

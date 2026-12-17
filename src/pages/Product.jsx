@@ -145,7 +145,15 @@ export default function Product() {
             </button>
           </div>
 
-          <p className="mt-4 text-3xl font-bold"><Price amount={total} /></p>
+          <p className="mt-4 flex flex-wrap items-baseline gap-x-3 text-3xl font-bold">
+            <Price amount={total} />
+            {product.oldPrice > product.price && (
+              <>
+                <Price amount={total + product.oldPrice - product.price} className="text-xl font-normal text-muted line-through" />
+                <span className="rounded-full bg-[#c0262d] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white">Save <Price amount={product.oldPrice - product.price} /></span>
+              </>
+            )}
+          </p>
           <p className="text-sm text-muted">{extra > 0 ? <>Frame <Price amount={product.price} /> + lenses &amp; options <Price amount={extra} /></> : 'Frame price. Choose your lenses below.'}</p>
 
           {product.description && <p className="mt-4 max-w-prose leading-relaxed text-muted">{product.description}</p>}

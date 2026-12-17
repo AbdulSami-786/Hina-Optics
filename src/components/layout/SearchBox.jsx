@@ -59,7 +59,10 @@ export default function SearchBox({ onDone, className = '', autoFocus = false })
                       <span className="block truncate text-sm font-semibold">{p.name}</span>
                       <span className="block truncate text-xs text-muted">{p.type === 'sunglasses' ? 'Sunglasses' : 'Glasses'} · {p.shape}</span>
                     </span>
-                    <Price amount={p.price} className="text-sm font-semibold" />
+                    <span className="flex flex-col items-end leading-tight">
+                      <Price amount={p.price} className="text-sm font-semibold" />
+                      {p.oldPrice > p.price && <Price amount={p.oldPrice} className="text-xs text-muted line-through" />}
+                    </span>
                   </button>
                 </li>
               ))}

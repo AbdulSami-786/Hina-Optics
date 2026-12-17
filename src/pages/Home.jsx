@@ -21,7 +21,7 @@ const CATEGORIES = [
   { label: 'Eyeglasses', sub: 'Men', to: '/glasses?gender=Men' },
   { label: 'Eyeglasses', sub: 'Women', to: '/glasses?gender=Women' },
   { label: 'Contact lenses', soon: true },
-  { label: 'Kids glasses', soon: true },
+  { label: 'Kids glasses', to: '/glasses?gender=Kids' },
 ];
 
 function CategoryTile({ c }) {
