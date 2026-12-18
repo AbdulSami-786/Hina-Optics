@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Check, Eye, Heart, MessageCircle, ScanLine, ShieldCheck, ShoppingBag } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { useLocale } from '../context/LocaleContext';
-import { COATINGS, LENS_THICKNESS, PRODUCTS, PURPOSES, VISION_TYPES, getProduct } from '../lib/catalog';
+import { COATINGS, PRODUCTS, PURPOSES, VISION_TYPES, getProduct } from '../lib/catalog';
 import { buildOrderMessage, lensLines } from '../lib/order';
 import { hasRx, openWhatsApp } from '../lib/whatsapp';
 import { useTitle } from '../lib/useTitle';
@@ -86,13 +86,12 @@ export default function Product() {
   const vi = Math.min(Math.max(parseInt(sp.get('v') || '0', 10) || 0, 0), (product?.variants.length || 1) - 1);
   const [purpose, setPurpose] = useState('frame');
   const [vision, setVision] = useState('single');
-  const [thickness, setThickness] = useState('150');
   const [coatings, setCoatings] = useState([]);
   const [rxMode, setRxMode] = useState('later');
   const [added, setAdded] = useState(false);
 
   useTitle(product ? `${product.name} ${product.type === 'sunglasses' ? 'sunglasses' : 'glasses'}` : 'Not found');
-  useEffect(() => { setPurpose('frame'); setVision('single'); setThickness('150'); setCoatings([]); setRxMode(hasRx(savedRx) ? 'saved' : 'later'); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setPurpose('frame'); setVision('single'); setCoatings([]); setRxMode(hasRx(savedRx) ? 'saved' : 'later'); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const related = useMemo(() => (product ? PRODUCTS.filter((p) => p.type === product.type && p.id !== product.id).sort((a, b) => (b.shape === product.shape) - (a.shape === product.shape) || (b.gender === product.gender) - (a.gender === product.gender)).slice(0, 8) : []), [product]);
   if (!product) return <NotFound />;
@@ -104,13 +103,13 @@ export default function Product() {
 
   const extra =
     PURPOSES[type].find((p) => p.id === purpose).price +
-    (isRx ? VISION_TYPES.find((x) => x.id === vision).price + LENS_THICKNESS.find((x) => x.id === thickness).price : 0) +
+    (isRx ? VISION_TYPES.find((x) => x.id === vision).price : 0) +
     (showCoatings ? coatings.reduce((n, c) => n + (COATINGS[type].find((x) => x.id === c)?.price || 0), 0) : 0);
   const total = product.price + extra;
 
-  const lines = lensLines({ type, purpose, vision, thickness, coatings: showCoatings ? coatings : [], rxMode, PURPOSES, VISION_TYPES, LENS_THICKNESS, COATINGS });
+  const lines = lensLines({ type, purpose, vision, coatings: showCoatings ? coatings : [], rxMode, PURPOSES, VISION_TYPES, COATINGS });
   const item = {
-    key: [product.id, vi, purpose, isRx ? vision : '', isRx ? thickness : '', showCoatings ? [...coatings].sort().join('+') : '', isRx ? rxMode : ''].join('|'),
+    key: [product.id, vi, purpose, isRx ? vision : '', showCoatings ? [...coatings].sort().join('+') : '', isRx ? rxMode : ''].join('|'),
     kind: 'frame', productId: product.id, name: product.name, variant: v.name, image: v.images[0], to: `/product/${product.id}?v=${vi}`,
     unit: total, lines,
   };
@@ -175,22 +174,19 @@ export default function Product() {
             {isRx && (
               <>
                 <Step n="2" title="Vision type">
-                  {VISION_TYPES.map((o) => <Option key={o.id} name="vision" checked={vision === o.id} onChange={() => setVision(o.id)} title={o.title} desc={o.desc} price={o.price} />)}
-                </Step>
-                <Step n="3" title="Lens thickness">
-                  {LENS_THICKNESS.map((o) => <Option key={o.id} name="thick" checked={thickness === o.id} onChange={() => setThickness(o.id)} title={o.title} desc={o.desc} price={o.price} />)}
+                  {VISION_TYPES.map((o) => <Option key={o.id} name="vision" checked={vision === o.id} onChange={() => setVision(o.id)} title={o.title} desc={type === 'glasses' && o.glassesNote ? `${o.desc} ${o.glassesNote}` : o.desc} price={o.price} />)}
                 </Step>
               </>
             )}
 
             {showCoatings && (
-              <Step n={isRx ? '4' : '2'} title="Lens extras (optional)">
+              <Step n={isRx ? '3' : '2'} title="Lens extras (optional)">
                 {COATINGS[type].map((o) => <Option key={o.id} type="checkbox" checked={coatings.includes(o.id)} onChange={() => setCoatings((c) => toggle(c, o.id))} title={o.title} desc={o.desc} price={o.price} />)}
               </Step>
             )}
 
             {isRx && (
-              <Step n="5" title="Your prescription">
+              <Step n="4" title="Your prescription">
                 {hasRx(savedRx) && <Option name="rx" checked={rxMode === 'saved'} onChange={() => setRxMode('saved')} title="Use my saved prescription" desc={`${savedRx.right.sph || '—'} / ${savedRx.left.sph || '—'} (right / left sphere) — saved on this device`} />}
                 <Option name="rx" checked={rxMode === 'later'} onChange={() => setRxMode('later')} title="I’ll send it on WhatsApp" desc="Send a photo or the numbers after you place your order." />
                 <Link to="/prescription" className="flex items-center gap-3 rounded-2xl border-2 border-dashed border-gold-strong/60 bg-card p-4 transition hover:bg-gold-soft">

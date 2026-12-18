@@ -1,6 +1,6 @@
 import { ChevronRight, Eye, Glasses, Globe2, MapPin, MessageCircle, ScanLine, Store, Tag } from 'lucide-react';
 import { OFFERS, SHOP } from '../config';
-import { PRODUCTS } from '../lib/catalog';
+import { PRODUCTS, VISION_TYPES } from '../lib/catalog';
 import { waLink } from '../lib/whatsapp';
 import { useTitle } from '../lib/useTitle';
 import Button from '../components/ui/Button';
@@ -130,7 +130,7 @@ function Highlights() {
         <div className="flex items-center gap-6 lg:pr-12">
           <Glasses className="h-20 w-20 shrink-0 sm:h-24 sm:w-24" strokeWidth={2.2} />
           <div>
-            <h2 className="heading-display text-[1.75rem] sm:text-3xl">Complete glasses from <Price amount={cheapest + 15} /></h2>
+            <h2 className="heading-display text-[1.75rem] sm:text-3xl">Complete glasses from <Price amount={cheapest + VISION_TYPES[0].price} /></h2>
             <p className="mt-3 text-lg text-muted">Stylish frames with single vision lenses, made to your prescription.</p>
             <ArrowLink to="/glasses" className="mt-4">Find out more</ArrowLink>
           </div>

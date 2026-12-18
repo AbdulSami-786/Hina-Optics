@@ -81,11 +81,11 @@ export function filterProducts(list, f) {
   return out;
 }
 
-// ---------- lens options (prices are in the base currency) ----------
+// ---------- lens options (prices are in the base currency, written as PKR / 280 because PKR is shown at a fixed rate of 280) ----------
 export const PURPOSES = {
   glasses: [
     { id: 'frame', title: 'Frame only', desc: 'Just the frame. Bring it to us later for lenses, or use your own.', price: 0 },
-    { id: 'plano', title: 'Non-prescription lenses', desc: 'Clear lenses with no power — for style, screens or protection.', price: 12 },
+    { id: 'plano', title: 'Non-prescription lenses', desc: 'Clear lenses with no power, for style, screens or protection. Blue-light filter included.', price: 600 / 280 },
     { id: 'rx', title: 'Prescription lenses', desc: 'Made to your prescription: single vision, bifocal or varifocal.', price: 0 },
   ],
   sunglasses: [
@@ -95,11 +95,12 @@ export const PURPOSES = {
 };
 
 export const VISION_TYPES = [
-  { id: 'single', title: 'Single vision', desc: 'One strength for distance OR reading.', price: 15 },
-  { id: 'bifocal', title: 'Bifocal', desc: 'Distance on top, reading on the bottom with a visible line.', price: 35 },
-  { id: 'progressive', title: 'Varifocal (progressive)', desc: 'Distance, middle and reading in one smooth lens.', price: 55 },
+  { id: 'single', title: 'Single vision', desc: 'One strength for distance OR reading.', glassesNote: 'Blue-light filter included.', price: 950 / 280 },
+  { id: 'bifocal', title: 'Bifocal', desc: 'Distance on top, reading on the bottom with a visible line.', price: 4500 / 280 },
+  { id: 'progressive', title: 'Varifocal (progressive)', desc: 'Distance, middle and reading in one smooth lens.', price: 9500 / 280 },
 ];
 
+// Not offered at the moment (the shop's lens price list has no thickness options); kept for later.
 export const LENS_THICKNESS = [
   { id: '150', title: 'Standard 1.50', desc: 'Good for lighter prescriptions.', price: 0 },
   { id: '160', title: 'Thin 1.60', desc: 'Around 20% thinner and lighter.', price: 20 },
@@ -108,9 +109,8 @@ export const LENS_THICKNESS = [
 
 export const COATINGS = {
   glasses: [
-    { id: 'blue', title: 'Blue-light filter', desc: 'Reduces glare from screens.', price: 12 },
-    { id: 'ar', title: 'Anti-reflective', desc: 'Cuts reflections, clearer night driving.', price: 10 },
-    { id: 'photo', title: 'Photochromic', desc: 'Clear indoors, darkens in sunlight.', price: 30 },
+    // blue-light filter is included with single vision and non-prescription lenses, so it is not an extra; anti-reflective is not offered
+    { id: 'photo', title: 'Photochromic', desc: 'Clear indoors, darkens in sunlight.', price: 2000 / 280 },
   ],
   sunglasses: [{ id: 'polar', title: 'Polarised', desc: 'Cuts glare from water and roads.', price: 20 }],
 };

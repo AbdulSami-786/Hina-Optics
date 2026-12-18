@@ -5,15 +5,15 @@ const baseFmt = (n) => {
   try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: SHOP.baseCurrency, maximumFractionDigits: 0 }).format(n); } catch { return `${SHOP.baseCurrency} ${Math.round(n)}`; }
 };
 
-export function lensLines({ type, purpose, vision, thickness, coatings, rxMode, PURPOSES, VISION_TYPES, LENS_THICKNESS, COATINGS }) {
+export function lensLines({ type, purpose, vision, coatings, rxMode, PURPOSES, VISION_TYPES, COATINGS }) {
   const lines = [];
   const pur = PURPOSES[type].find((p) => p.id === purpose);
   if (purpose === 'rx') {
     lines.push(`Lenses: ${pur.title} - ${VISION_TYPES.find((v) => v.id === vision)?.title}`);
-    lines.push(`Thickness: ${LENS_THICKNESS.find((t) => t.id === thickness)?.title}`);
   } else {
     lines.push(`Lenses: ${pur.title}`);
   }
+  if (type === 'glasses' && (purpose === 'plano' || (purpose === 'rx' && vision === 'single'))) lines.push('Blue-light filter: included');
   coatings.forEach((c) => lines.push(`Add-on: ${COATINGS[type].find((x) => x.id === c)?.title}`));
   if (purpose === 'rx') lines.push(rxMode === 'saved' ? 'Prescription: provided (see below)' : 'Prescription: I will send it on WhatsApp');
   return lines;
