@@ -40,6 +40,9 @@ NO_CUTOUT = set(range(133, 139))
 # photos of frames that carry a printed brand mark on the lens (photos 158-189): after the cut-out, the lenses are made pure white,
 # only the temples seen through them are kept, and any loose mark (logo / text) that isn't attached to the frame is dropped.
 CLEAN_LENS = set(range(157, 189))
+# branded frames (photos 158-189) are published exactly as supplied: no cut-out, no logo removal, no Hina Optics stamp.
+# (CLEAN_LENS / NORMALIZE above are kept for unbranded photos that need them; they are not used for these.)
+AS_IS = set(range(157, 189))
 # frames whose lower rim is clear / graded (not a closed ring), so the colour method can't find the lens: here the bluish backdrop
 # is divided out instead (backdrop and lens haze both become white) and small dark marks away from the frame are dropped.
 NORMALIZE = {164, 170, 174, 187}
@@ -289,6 +292,13 @@ def main():
         if only and i not in only:
             continue
         rgb = np.array(Image.open(os.path.join(SRC, f)).convert("RGB"))
+        if i in AS_IS:
+            im = Image.fromarray(rgb)
+            name = f"{i + 1:03d}"
+            im.save(os.path.join(OUT, name + ".webp"), quality=90, method=6)
+            im.resize((600, 450), Image.LANCZOS).save(os.path.join(OUT, name + "-sm.webp"), quality=82, method=6)
+            print(f"{name} {f}: as supplied", flush=True)
+            continue
         h, w = rgb.shape[:2]
         if i in LOGO_OVERRIDE:
             a, b, c, d = LOGO_OVERRIDE[i]

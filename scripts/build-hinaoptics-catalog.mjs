@@ -22,13 +22,22 @@ const LADIES = { price: 1800 / 280, badge: 'New', desc: 'Stylish ladies frame wi
 // Men's metal frames: PKR 2,500.
 const MENS_METAL = { price: 2500 / 280, badge: 'New', desc: 'Strong, lightweight men\'s metal frame with adjustable nose pads for a comfortable all-day fit. Ready for your prescription. Add lenses at checkout or order the frame only.' };
 
-// Ladies premium acetate frames: PKR 6,500. Listed under Hina Optics only: the printed designer marks on the photos are removed
-// (see CLEAN_LENS in frame_hinaoptics.py) and no designer names are used in names or descriptions.
-const LADIES_PREMIUM = { price: 6500 / 280, badge: 'New', desc: 'Premium ladies acetate frame with a glossy finish and a flattering shape. Ready for your prescription. Add lenses at checkout or order the frame only.' };
-
-// Men's premium acetate frames: PKR 6,500. Same rule as the ladies premium range: Hina Optics only, no designer names, printed marks
-// removed from the photos.
-const MENS_PREMIUM = { price: 6500 / 280, badge: 'New', desc: 'Premium men\'s acetate frame with a solid, glossy finish and a confident shape. Ready for your prescription. Add lenses at checkout or order the frame only.' };
+// Branded acetate frames (photos 158-189): PKR 6,500. The shop confirmed it is allowed to sell these brands, so the brand is part of
+// the product name, brand field and description, and the photos are published exactly as supplied (see AS_IS in frame_hinaoptics.py).
+// BRAND = photo number -> brand printed on that frame.
+const BRAND = {
+  158: 'Burberry', 159: 'Dior', 160: 'Prada', 161: 'Tiffany & Co.', 162: 'Swarovski', 163: 'Dior', 164: 'Dior',
+  165: 'Stepper', 166: 'Carrera', 167: 'Marc Jacobs', 168: 'Hugo Boss', 169: 'Porsche Design', 170: 'Tommy Hilfiger', 171: 'Stepper',
+  172: 'Police', 173: 'Moscot', 174: 'Oliver Peoples', 175: 'Stepper', 176: 'Tom Ford', 177: 'Stepper', 178: 'Police',
+  179: 'Tommy Hilfiger', 180: 'Ray-Ban', 181: 'Tommy Hilfiger', 182: 'Oakley', 183: 'David Beckham', 184: 'Tom Ford',
+  185: 'Oliver Peoples', 186: 'Carrera', 187: 'Louis Vuitton', 188: 'Porsche Design', 189: 'Carrera',
+};
+const branded = (n, who, look) => ({
+  price: 6500 / 280, badge: 'New', brand: BRAND[n],
+  desc: `${BRAND[n]} ${who} acetate frame with ${look}. Ready for your prescription. Add lenses at checkout or order the frame only.`,
+});
+const LADIES_PREMIUM = (n) => branded(n, 'ladies', 'a glossy finish and a flattering shape');
+const MENS_PREMIUM = (n) => branded(n, 'men\'s', 'a solid, glossy finish and a confident shape');
 
 // Kids metal frames: PKR 1,350.
 const KIDS = { price: 1350 / 280, badge: 'New', desc: 'Light, flexible kids metal frame with soft nose pads for a comfortable all-day fit. Ready for your child\'s prescription. Add lenses at checkout or order the frame only.' };
@@ -169,10 +178,10 @@ const GROUPS = [
     .map(([n, colour, half]) => ({ first: n, ...MENS_METAL, ...(half && { style: 'Half-rim' }), variants: [[colour, [n]]] })),
   // ladies premium acetate
   ...[[158, 'Black'], [159, 'Burgundy'], [160, 'Black'], [161, 'Black'], [162, 'Tortoise']]
-    .map(([n, colour]) => ({ first: n, ...LADIES_PREMIUM, variants: [[colour, [n]]] })),
-  { first: 163, ...LADIES_PREMIUM, variants: [['Tortoise', [163]], ['Black', [164]]] },
+    .map(([n, colour]) => ({ first: n, ...LADIES_PREMIUM(n), variants: [[colour, [n]]] })),
+  { first: 163, ...LADIES_PREMIUM(163), variants: [['Tortoise', [163]], ['Black', [164]]] },
   // men's premium acetate, one product per photo
-  ...ROWS.filter((r) => r[0] >= 165 && r[0] <= 189).map((r) => ({ first: r[0], ...MENS_PREMIUM, variants: [[r[4], [r[0]]]] })),
+  ...ROWS.filter((r) => r[0] >= 165 && r[0] <= 189).map((r) => ({ first: r[0], ...MENS_PREMIUM(r[0]), variants: [[r[4], [r[0]]]] })),
 ];
 // photos left out on purpose (near-identical duplicate of another photo)
 const SKIP = new Set([3, 131, 137]);
@@ -210,11 +219,11 @@ draft.sort((a, b) => a.order - b.order);
 
 const products = draft.map(({ row: [, type, shape, material, , gender], variants, extra }, i) => ({
   id: `ho-${pad(i + 1)}`,
-  name: `HO ${pad(i + 1)}`,
+  name: extra.brand ? `${extra.brand} HO ${pad(i + 1)}` : `HO ${pad(i + 1)}`,
   type,
   gender,
   category: 'Eyewear',
-  brand: 'Hina Optics',
+  brand: extra.brand ?? 'Hina Optics',
   shape,
   material,
   ...(extra.style && { style: extra.style }),
