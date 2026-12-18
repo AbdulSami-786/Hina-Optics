@@ -39,6 +39,9 @@ const branded = (n, who, look) => ({
 const LADIES_PREMIUM = (n) => branded(n, 'ladies', 'a glossy finish and a flattering shape');
 const MENS_PREMIUM = (n) => branded(n, 'men\'s', 'a solid, glossy finish and a confident shape');
 
+// Men's TR90 unbreakable frames (photos 190-202): PKR 4,000.
+const TR90 = { price: 4000 / 280, badge: 'New', style: 'Unbreakable', desc: 'Men\'s TR90 frame: ultra-light, flexible and unbreakable, so it bends back into shape instead of snapping. Comfortable all day. Ready for your prescription. Add lenses at checkout or order the frame only.' };
+
 // Kids metal frames: PKR 1,350.
 const KIDS = { price: 1350 / 280, badge: 'New', desc: 'Light, flexible kids metal frame with soft nose pads for a comfortable all-day fit. Ready for your child\'s prescription. Add lenses at checkout or order the frame only.' };
 
@@ -126,6 +129,11 @@ const ROWS = [
   [183, G, 'Pilot', P, 'Black', N], [184, G, 'Square', P, 'Tortoise', N], [185, G, 'Rectangle', P, 'Purple', N],
   [186, G, 'Geometric', P, 'Black', N], [187, G, 'Square', P, 'Grey Crystal', N], [188, G, 'Rectangle', P, 'Black Fade', N],
   [189, G, 'Rectangle', P, 'Blue', N],
+  // men's TR90 unbreakable (197 is a near-identical second shot of 196, left out)
+  [190, G, 'Oval', 'TR90', 'Burgundy', N], [191, G, 'Round', 'TR90', 'Blue', N], [192, G, 'Square', 'TR90', 'Black', N],
+  [193, G, 'Round', 'TR90', 'Black', N], [194, G, 'Rectangle', 'TR90', 'Red', N], [195, G, 'Rectangle', 'TR90', 'Grey', N],
+  [196, G, 'Rectangle', 'TR90', 'Navy Blue', N], [198, G, 'Rectangle', 'TR90', 'Burgundy', N], [199, G, 'Rectangle', 'TR90', 'Black', N],
+  [200, G, 'Square', 'TR90', 'Blue', N], [201, G, 'Oval', 'TR90', 'Black', N], [202, G, 'Oval', 'TR90', 'Blue', N],
 ];
 
 const LENS = { Grey: '#7c828c', Sand: '#d9c08a', Blue: '#8cc3ee', Amber: '#c98a2a', Black: '#1a1a1a', Champagne: '#b9aa95', 'Blue Gradient': '#7f93b8', 'Brown Gradient': '#8a5a3a' };
@@ -182,9 +190,11 @@ const GROUPS = [
   { first: 163, ...LADIES_PREMIUM(163), variants: [['Tortoise', [163]], ['Black', [164]]] },
   // men's premium acetate, one product per photo
   ...ROWS.filter((r) => r[0] >= 165 && r[0] <= 189).map((r) => ({ first: r[0], ...MENS_PREMIUM(r[0]), variants: [[r[4], [r[0]]]] })),
+  // men's TR90 unbreakable
+  ...ROWS.filter((r) => r[0] >= 190 && r[0] <= 202 && r[0] !== 197).map((r) => ({ first: r[0], ...TR90, variants: [[r[4], [r[0]]]] })),
 ];
 // photos left out on purpose (near-identical duplicate of another photo)
-const SKIP = new Set([3, 131, 137]);
+const SKIP = new Set([3, 131, 137, 197]);
 
 const DESC = {
   glasses: 'Lightweight, comfortable frame with a clear lens, ready for your prescription. Add lenses at checkout or order the frame only.',
