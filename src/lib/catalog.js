@@ -58,7 +58,9 @@ export function filterProducts(list, f) {
       const hay = [p.name, p.brand, p.category, p.shape, p.material, p.gender, p.type, p.style, ...p.variants.map((v) => v.name)].join(' ').toLowerCase();
       if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
     }
-    if (f.gender?.length && !f.gender.includes(p.gender) && p.gender !== 'Unisex') return false;
+    // unisex: sunglasses show under Men and Women; eyeglasses only under their own Unisex filter
+    const unisex = p.gender === 'Unisex' && p.type === 'sunglasses' && f.gender?.some((g) => g !== 'Kids');
+    if (f.gender?.length && !f.gender.includes(p.gender) && !unisex) return false;
     if (f.shape?.length && !f.shape.includes(p.shape)) return false;
     if (f.material?.length && !f.material.includes(p.material)) return false;
     if (f.colour?.length && !colourFamilies(p).some((c) => f.colour.includes(c))) return false;

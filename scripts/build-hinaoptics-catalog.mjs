@@ -56,11 +56,11 @@ const COLOURS = {
 // [photo number, type, shape, material, colour, gender]
 const G = 'glasses', S = 'sunglasses', P = 'Plastic', M = 'Metal', U = 'Unisex', F = 'Women', N = 'Men', K = 'Kids';
 const ROWS = [
-  [1, G, 'Rectangle', P, 'Navy Blue', U], [2, G, 'Rectangle', P, 'Navy Blue', U], [3, G, 'Rectangle', P, 'Navy Blue', U],
+  [1, G, 'Rectangle', P, 'Navy Blue', U], [2, G, 'Rectangle', P, 'Navy Blue', N], [3, G, 'Rectangle', P, 'Navy Blue', U],
   [4, G, 'Square', P, 'Green Fade', U], [5, G, 'Rectangle', P, 'Black', U], [6, G, 'Rectangle', P, 'Dark Green', U],
   [7, G, 'Rectangle', P, 'Black', U], [8, G, 'Square', P, 'Black', U], [9, G, 'Rectangle', P, 'Crystal Clear', U],
   [10, S, 'Square', P, 'Tortoise', N], [11, G, 'Square', P, 'Crystal Clear', U], [12, S, 'Square', P, 'Black', N],
-  [13, S, 'Pilot', M, 'Gold', N], [14, S, 'Pilot', P, 'Black', N], [15, G, 'Square', M, 'Black', U],
+  [13, S, 'Pilot', M, 'Gold', N], [14, S, 'Pilot', P, 'Black', N], [15, G, 'Square', M, 'Black', N],
   [16, S, 'Cat-eye', P, 'Grey', F], [17, S, 'Rectangle', P, 'Black', U], [18, S, 'Cat-eye', P, 'Honey', F],
   [19, S, 'Square', P, 'Black', U], [20, S, 'Square', P, 'Olive', F], [21, S, 'Oval', P, 'Burgundy', F],
   [22, S, 'Square', P, 'Black', N], [23, S, 'Cat-eye', P, 'Black', F], [24, S, 'Square', P, 'Black', U],
@@ -68,28 +68,28 @@ const ROWS = [
   [28, S, 'Pilot', P, 'Black', N], [29, S, 'Square', P, 'Black', N], [30, S, 'Cat-eye', P, 'Rose', F],
   [31, S, 'Round', M, 'Gold', N], [32, G, 'Square', P, 'White', U], [33, S, 'Cat-eye', P, 'Black', F],
   [34, S, 'Geometric', P, 'Tortoise', F], [35, S, 'Rectangle', P, 'Black', N], [36, G, 'Rectangle', P, 'Brown Fade', U],
-  [37, G, 'Pilot', P, 'Black Wood', N], [38, G, 'Rectangle', P, 'Crystal Clear', U], [39, G, 'Rectangle', P, 'Dark Green', U],
-  [40, G, 'Rectangle', P, 'Black', U], [41, S, 'Pilot', P, 'Black', N], [42, S, 'Square', P, 'Sage Green', F],
-  [43, S, 'Pilot', M, 'Gold', N], [44, S, 'Pilot', M, 'Gunmetal', N], [45, G, 'Pilot', M, 'Black', U],
+  [37, G, 'Pilot', P, 'Black Wood', U], [38, G, 'Rectangle', P, 'Crystal Clear', U], [39, G, 'Rectangle', P, 'Dark Green', U],
+  [40, G, 'Rectangle', P, 'Black', N], [41, S, 'Pilot', P, 'Black', N], [42, S, 'Square', P, 'Sage Green', F],
+  [43, S, 'Pilot', M, 'Gold', N], [44, S, 'Pilot', M, 'Gunmetal', N], [45, G, 'Pilot', M, 'Black', N],
   [46, G, 'Pilot', M, 'Silver', U], [47, S, 'Square', P, 'Black', N], [48, G, 'Geometric', P, 'Blue', U],
-  [49, S, 'Pilot', M, 'Gold', N], [50, S, 'Pilot', P, 'Grey', U], [51, G, 'Geometric', M, 'Rose Gold', U],
-  [52, G, 'Oval', M, 'Black Silver', U], [53, G, 'Round', M, 'Light Blue', U], [54, S, 'Rectangle', P, 'Grey Crystal', N],
-  [55, S, 'Pilot', M, 'Grey', N], [56, G, 'Rectangle', P, 'Burgundy', U], [57, S, 'Geometric', M, 'Black Gold', U],
+  [49, S, 'Pilot', M, 'Gold', N], [50, S, 'Pilot', P, 'Grey', U], [51, G, 'Geometric', M, 'Rose Gold', K],
+  [52, G, 'Oval', M, 'Black Silver', K], [53, G, 'Round', M, 'Light Blue', K], [54, S, 'Rectangle', P, 'Grey Crystal', N],
+  [55, S, 'Pilot', M, 'Grey', N], [56, G, 'Rectangle', P, 'Burgundy', F], [57, S, 'Geometric', M, 'Black Gold', U],
   [58, S, 'Cat-eye', P, 'Black', F], [59, S, 'Pilot', M, 'Silver', N], [60, S, 'Pilot', P, 'Black', N],
-  [61, G, 'Round', M, 'Black Gold', U], [62, S, 'Square', P, 'Tortoise', U], [63, S, 'Pilot', P, 'Black', N],
+  [61, G, 'Round', M, 'Black Gold', F], [62, S, 'Square', P, 'Tortoise', U], [63, S, 'Pilot', P, 'Black', N],
   [64, S, 'Square', P, 'Black', U], [65, S, 'Square', P, 'Olive', U], [66, S, 'Pilot', M, 'Gold', N],
   [67, S, 'Oval', P, 'Tortoise', F], [68, G, 'Rectangle', P, 'Tortoise', U], [69, S, 'Pilot', M, 'Gold', N],
-  [70, G, 'Rectangle', P, 'Purple', U], [71, S, 'Square', P, 'Sage Green', F], [72, G, 'Geometric', M, 'Black Silver', U],
+  [70, G, 'Rectangle', P, 'Purple', U], [71, S, 'Square', P, 'Sage Green', F], [72, G, 'Geometric', M, 'Black Silver', F],
   [73, S, 'Geometric', M, 'Gold', N], [74, S, 'Square', P, 'Black', U], [75, S, 'Pilot', P, 'Black', N],
   [76, S, 'Square', P, 'Olive', F], [77, S, 'Geometric', M, 'Gold', U], [78, S, 'Cat-eye', P, 'Black', F],
-  [79, G, 'Square', M, 'Gold', U], [80, S, 'Pilot', P, 'Blue', N], [81, S, 'Geometric', M, 'Gunmetal', U],
+  [79, G, 'Square', M, 'Gold', F], [80, S, 'Pilot', P, 'Blue', N], [81, S, 'Geometric', M, 'Gunmetal', U],
   [82, S, 'Pilot', P, 'Tortoise', U], [83, S, 'Geometric', M, 'Silver', U], [84, S, 'Geometric', M, 'Silver', F],
   [85, S, 'Pilot', P, 'Black', N], [86, S, 'Geometric', M, 'Gunmetal', N], [87, S, 'Geometric', M, 'Silver', U],
-  [88, S, 'Pilot', P, 'Navy Silver', N], [89, S, 'Square', P, 'Navy Silver', N], [90, G, 'Round', M, 'Gold', U],
-  [91, S, 'Rectangle', P, 'Black', F], [92, S, 'Square', P, 'Grey', U], [93, G, 'Round', M, 'Black Gold', U],
-  [94, S, 'Pilot', M, 'Gold', U], [95, G, 'Geometric', M, 'Black Silver', U], [96, G, 'Round', M, 'Black Gold', U],
-  [97, S, 'Square', P, 'Black', N], [98, G, 'Round', M, 'Black Silver', U], [99, S, 'Oval', M, 'Gold', F],
-  [100, G, 'Geometric', M, 'Gold', U], [101, S, 'Square', P, 'Tortoise', F], [102, G, 'Rectangle', P, 'Tortoise', U],
+  [88, S, 'Pilot', P, 'Navy Silver', N], [89, S, 'Square', P, 'Navy Silver', N], [90, G, 'Round', M, 'Gold', F],
+  [91, S, 'Rectangle', P, 'Black', F], [92, S, 'Square', P, 'Grey', U], [93, G, 'Round', M, 'Black Gold', F],
+  [94, S, 'Pilot', M, 'Gold', U], [95, G, 'Geometric', M, 'Black Silver', F], [96, G, 'Round', M, 'Black Gold', F],
+  [97, S, 'Square', P, 'Black', N], [98, G, 'Round', M, 'Black Silver', F], [99, S, 'Oval', M, 'Gold', F],
+  [100, G, 'Geometric', M, 'Gold', F], [101, S, 'Square', P, 'Tortoise', F], [102, G, 'Rectangle', P, 'Tortoise', U],
   [103, S, 'Square', P, 'Tortoise', N], [104, G, 'Rectangle', P, 'Black', U], [105, G, 'Rectangle', P, 'Black', U],
   [106, G, 'Rectangle', P, 'Crystal Clear', U], [107, S, 'Cat-eye', P, 'Honey', F],
   // ladies rimless (photos added 2026-12-16)
@@ -141,8 +141,10 @@ const LENS = { Grey: '#7c828c', Sand: '#d9c08a', Blue: '#8cc3ee', Amber: '#c98a2
 // Photos of the same frame -> one product. `first` = the photo whose type/shape/material/gender the product uses.
 // variants: [colour name, [photo numbers, front view first], optional lens name from LENS]
 const GROUPS = [
-  { first: 2, variants: [['Navy Blue', [2, 1]], ['Black', [7, 5, 104]], ['Dark Green', [6]], ['Crystal Clear', [9, 38]], ['Burgundy', [56]], ['Tortoise', [68, 102]], ['Purple', [70]]] },
-  { first: 40, variants: [['Black', [40]], ['Dark Green', [39]], ['Blue', [48]], ['Green Fade', [4]], ['White', [32]], ['Crystal Clear', [106]]] },
+  { first: 2, variants: [['Navy Blue', [2, 1]], ['Black', [7, 5, 104]], ['Dark Green', [6]], ['Crystal Clear', [9, 38]], ['Tortoise', [102]]] },
+  { first: 40, variants: [['Black', [40]], ['Dark Green', [39]], ['Green Fade', [4]], ['White', [32]], ['Crystal Clear', [106]]] },
+  // ladies DJ Dark frame (these colours were wrongly grouped into the two men's frames above); order: 1000 keeps every older id unchanged
+  { first: 56, order: 1000, variants: [['Burgundy', [56]], ['Purple', [70]], ['Tortoise', [68]], ['Blue', [48]]] },
   { first: 10, variants: [['Tortoise', [10, 62]], ['Grey', [25, 92]]] },
   { first: 22, variants: [['Black', [22], 'Sand'], ['Black', [24], 'Blue'], ['Black', [64], 'Amber'], ['Black', [74, 19], 'Grey']] },
   { first: 63, variants: [['Black', [63, 75, 85]], ['Grey', [50]]] },
@@ -218,7 +220,7 @@ for (const g of GROUPS) {
     photos.forEach((n) => { if (used.has(n)) throw new Error(`photo ${n} used twice`); used.add(n); });
     return { name: lens ? `${colour} / ${lens} lens` : colour, frame: COLOURS[colour], lens: lens ? LENS[lens] : null, images: photos.map(img) };
   });
-  draft.push({ order: Math.min(...g.variants.flatMap((v) => v[1])), row: row(g.first), variants, extra: g });
+  draft.push({ order: g.order ?? Math.min(...g.variants.flatMap((v) => v[1])), row: row(g.first), variants, extra: g });
 }
 for (const r of ROWS) {
   if (used.has(r[0])) continue;

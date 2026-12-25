@@ -3,7 +3,7 @@
   "id": "ho-001",
   "name": "HO 001",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Men",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Rectangle",
@@ -49,28 +49,11 @@
     ]
    },
    {
-    "name": "Burgundy",
-    "frame": "#5a1a2a",
-    "lens": null,
-    "images": [
-     "/img/hinaoptics/056"
-    ]
-   },
-   {
     "name": "Tortoise",
     "frame": "#7a4420",
     "lens": null,
     "images": [
-     "/img/hinaoptics/068",
      "/img/hinaoptics/102"
-    ]
-   },
-   {
-    "name": "Purple",
-    "frame": "#5a2a5e",
-    "lens": null,
-    "images": [
-     "/img/hinaoptics/070"
     ]
    }
   ]
@@ -79,7 +62,7 @@
   "id": "ho-002",
   "name": "HO 002",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Men",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Rectangle",
@@ -102,14 +85,6 @@
     "lens": null,
     "images": [
      "/img/hinaoptics/039"
-    ]
-   },
-   {
-    "name": "Blue",
-    "frame": "#2c5fb5",
-    "lens": null,
-    "images": [
-     "/img/hinaoptics/048"
     ]
    },
    {
@@ -290,7 +265,7 @@
   "id": "ho-009",
   "name": "HO 009",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Men",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Square",
@@ -709,7 +684,7 @@
   "id": "ho-026",
   "name": "HO 026",
   "type": "glasses",
-  "gender": "Men",
+  "gender": "Unisex",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Pilot",
@@ -824,7 +799,7 @@
   "id": "ho-031",
   "name": "HO 031",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Men",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Pilot",
@@ -943,7 +918,7 @@
   "id": "ho-035",
   "name": "HO 035",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Kids",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Geometric",
@@ -966,7 +941,7 @@
   "id": "ho-036",
   "name": "HO 036",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Kids",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Oval",
@@ -989,7 +964,7 @@
   "id": "ho-037",
   "name": "HO 037",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Kids",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Round",
@@ -1159,7 +1134,7 @@
   "id": "ho-044",
   "name": "HO 044",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Women",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Round",
@@ -1259,7 +1234,7 @@
   "id": "ho-048",
   "name": "HO 048",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Women",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Geometric",
@@ -1305,7 +1280,7 @@
   "id": "ho-050",
   "name": "HO 050",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Women",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Square",
@@ -1476,7 +1451,7 @@
   "id": "ho-057",
   "name": "HO 057",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Women",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Round",
@@ -1499,7 +1474,7 @@
   "id": "ho-058",
   "name": "HO 058",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Women",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Round",
@@ -1522,7 +1497,7 @@
   "id": "ho-059",
   "name": "HO 059",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Women",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Geometric",
@@ -1545,7 +1520,7 @@
   "id": "ho-060",
   "name": "HO 060",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Women",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Round",
@@ -1591,7 +1566,7 @@
   "id": "ho-062",
   "name": "HO 062",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Women",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Round",
@@ -1637,7 +1612,7 @@
   "id": "ho-064",
   "name": "HO 064",
   "type": "glasses",
-  "gender": "Unisex",
+  "gender": "Women",
   "category": "Eyewear",
   "brand": "Hina Optics",
   "shape": "Geometric",
@@ -3793,6 +3768,53 @@
     "lens": null,
     "images": [
      "/img/hinaoptics/202"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ho-155",
+  "name": "HO 155",
+  "type": "glasses",
+  "gender": "Women",
+  "category": "Eyewear",
+  "brand": "Hina Optics",
+  "shape": "Rectangle",
+  "material": "Plastic",
+  "price": 4.464285714285714,
+  "badge": null,
+  "description": "Lightweight, comfortable frame with a clear lens, ready for your prescription. Add lenses at checkout or order the frame only.",
+  "variants": [
+   {
+    "name": "Burgundy",
+    "frame": "#5a1a2a",
+    "lens": null,
+    "images": [
+     "/img/hinaoptics/056"
+    ]
+   },
+   {
+    "name": "Purple",
+    "frame": "#5a2a5e",
+    "lens": null,
+    "images": [
+     "/img/hinaoptics/070"
+    ]
+   },
+   {
+    "name": "Tortoise",
+    "frame": "#7a4420",
+    "lens": null,
+    "images": [
+     "/img/hinaoptics/068"
+    ]
+   },
+   {
+    "name": "Blue",
+    "frame": "#2c5fb5",
+    "lens": null,
+    "images": [
+     "/img/hinaoptics/048"
     ]
    }
   ]
