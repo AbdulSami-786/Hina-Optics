@@ -280,7 +280,11 @@ const products = draft.map(({ row: [, type, shape, material, , gender], variants
   variants,
 }));
 
-fs.writeFileSync('src/data/extra-products.json', JSON.stringify(products, null, 1));
-const count = (t) => products.filter((p) => p.type === t).length;
-console.log(`${products.length} products written (${count('glasses')} glasses, ${count('sunglasses')} sunglasses, ${products.reduce((a, p) => a + p.variants.length, 0)} colour options)`);
-console.log(products.filter((p) => p.variants.length > 1).map((p) => `${p.id}: ${p.variants.map((v) => v.name).join(' | ')}`).join('\n'));
+// products the shop asked to take off the site; filtered out after numbering so every other product keeps its HO number
+const REMOVED = new Set(['ho-001', 'ho-002', 'ho-003', 'ho-005', 'ho-155']);
+const listed = products.filter((p) => !REMOVED.has(p.id));
+
+fs.writeFileSync('src/data/extra-products.json', JSON.stringify(listed, null, 1));
+const count = (t) => listed.filter((p) => p.type === t).length;
+console.log(`${listed.length} products written (${count('glasses')} glasses, ${count('sunglasses')} sunglasses, ${listed.reduce((a, p) => a + p.variants.length, 0)} colour options)`);
+console.log(listed.filter((p) => p.variants.length > 1).map((p) => `${p.id}: ${p.variants.map((v) => v.name).join(' | ')}`).join('\n'));

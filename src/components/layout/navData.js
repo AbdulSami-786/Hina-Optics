@@ -9,7 +9,7 @@ const frameMenu = (base, label) => ({
 });
 
 export const NAV = [
-  { label: 'Glasses', to: '/glasses', menu: { ...frameMenu('/glasses', 'glasses'), feature: { id: 'ho-001', title: 'New arrivals', to: '/glasses?sort=new' } } },
+  { label: 'Glasses', to: '/glasses', menu: { ...frameMenu('/glasses', 'glasses'), feature: { id: 'ho-009', title: 'New arrivals', to: '/glasses?sort=new' } } },
   { label: 'Sunglasses', to: '/sunglasses', menu: { ...frameMenu('/sunglasses', 'sunglasses'), feature: { id: 'ho-004', title: 'Tints & colours', to: '/sunglasses' } } },
   {
     label: 'Eye tests', to: '/eye-test',

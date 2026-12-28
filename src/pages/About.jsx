@@ -7,7 +7,7 @@ import { Breadcrumbs, PageHero, ProductImage, SectionHead } from '../components/
 
 export default function About() {
   useTitle('About us');
-  const a = getProduct('ho-001');
+  const a = getProduct('ho-009');
   return (
     <>
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About us' }]} />
