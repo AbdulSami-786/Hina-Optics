@@ -45,7 +45,14 @@ const TR90 = { price: 4000 / 280, badge: 'New', style: 'Unbreakable', desc: 'Men
 // Kids metal frames: PKR 1,350.
 const KIDS = { price: 1350 / 280, badge: 'New', desc: 'Light, flexible kids metal frame with soft nose pads for a comfortable all-day fit. Ready for your child\'s prescription. Add lenses at checkout or order the frame only.' };
 
+// Kids TR frames (photos 203-220, added 2026-12-28): PKR 2,000.
+const KIDS_TR = { price: 2000 / 280, badge: 'New', desc: 'Light, flexible kids TR frame for a comfortable all-day fit. Ready for your child\'s prescription. Add lenses at checkout or order the frame only.' };
+
+// Men's frames (photos 221-232, added 2026-12-28): PKR 2,000.
+const MENS_2000 = { price: 2000 / 280, badge: 'New', desc: 'Lightweight, comfortable men\'s frame. Ready for your prescription. Add lenses at checkout or order the frame only.' };
+
 const COLOURS = {
+  Yellow: '#e8b923',
   'Navy Blue': '#1f2f5c', 'Green Fade': '#3f8f2f', Black: '#15171b', 'Dark Green': '#1f3d2b', 'Crystal Clear': '#e3e8ee',
   Tortoise: '#7a4420', Gold: '#c9a24a', Grey: '#8a8f98', 'Grey Crystal': '#aab1bb', Honey: '#c9955a', Olive: '#6f6a2a',
   Burgundy: '#5a1a2a', 'Sage Green': '#8da58f', Silver: '#c0c4cc', Gunmetal: '#5b6068', Rose: '#c98b86', Blue: '#2c5fb5',
@@ -134,6 +141,18 @@ const ROWS = [
   [193, G, 'Round', 'TR90', 'Black', N], [194, G, 'Rectangle', 'TR90', 'Red', N], [195, G, 'Rectangle', 'TR90', 'Grey', N],
   [196, G, 'Rectangle', 'TR90', 'Navy Blue', N], [198, G, 'Rectangle', 'TR90', 'Burgundy', N], [199, G, 'Rectangle', 'TR90', 'Black', N],
   [200, G, 'Square', 'TR90', 'Blue', N], [201, G, 'Oval', 'TR90', 'Black', N], [202, G, 'Oval', 'TR90', 'Blue', N],
+  // kids TR frames, PKR 2,000
+  [203, G, 'Rectangle', 'TR90', 'Purple', K], [204, G, 'Rectangle', 'TR90', 'Burgundy', K], [205, G, 'Rectangle', 'TR90', 'Black', K],
+  [206, G, 'Rectangle', 'TR90', 'Brown', K], [207, G, 'Rectangle', 'TR90', 'Black', K], [208, G, 'Oval', 'TR90', 'Brown', K],
+  [209, G, 'Rectangle', 'TR90', 'Blue', K], [210, G, 'Oval', 'TR90', 'Grey', K], [211, G, 'Rectangle', 'TR90', 'Grey Crystal', K],
+  [212, G, 'Round', 'TR90', 'Black', K], [213, G, 'Rectangle', 'TR90', 'Grey Crystal', K], [214, G, 'Square', 'TR90', 'Pink', K],
+  [215, G, 'Oval', 'TR90', 'Pink', K], [216, G, 'Round', 'TR90', 'Grey', K], [217, G, 'Round', 'TR90', 'Light Blue', K],
+  [218, G, 'Rectangle', 'TR90', 'Crystal Clear', K], [219, G, 'Rectangle', 'TR90', 'Pink', K], [220, G, 'Round', 'TR90', 'Sage Green', K],
+  // men's frames, PKR 2,000
+  [221, G, 'Cat-eye', P, 'Brown Fade', N], [222, G, 'Geometric', P, 'Crystal Clear', N], [223, G, 'Rectangle', P, 'Black', N],
+  [224, G, 'Pilot', P, 'Blue', N], [225, G, 'Cat-eye', P, 'Black Fade', N], [226, G, 'Rectangle', 'TR90', 'Black', N],
+  [227, G, 'Square', P, 'Brown', N], [228, G, 'Rectangle', P, 'Crystal Clear', N], [229, G, 'Cat-eye', P, 'Pink', N],
+  [230, G, 'Round', P, 'Black', N], [231, G, 'Square', P, 'Yellow', N], [232, G, 'Rectangle', P, 'Black', N],
 ];
 
 const LENS = { Grey: '#7c828c', Sand: '#d9c08a', Blue: '#8cc3ee', Amber: '#c98a2a', Black: '#1a1a1a', Champagne: '#b9aa95', 'Blue Gradient': '#7f93b8', 'Brown Gradient': '#8a5a3a' };
@@ -194,6 +213,21 @@ const GROUPS = [
   ...ROWS.filter((r) => r[0] >= 165 && r[0] <= 189).map((r) => ({ first: r[0], ...MENS_PREMIUM(r[0]), variants: [[r[4], [r[0]]]] })),
   // men's TR90 unbreakable
   ...ROWS.filter((r) => r[0] >= 190 && r[0] <= 202 && r[0] !== 197).map((r) => ({ first: r[0], ...TR90, variants: [[r[4], [r[0]]]] })),
+  // kids TR: one product per model code, colours as options; `order` above 1000 keeps every older id unchanged
+  ...[
+    [['Purple', 203], ['Black', 205]], // TR260104
+    [['Burgundy', 204], ['Grey Crystal', 211]], // TR260102
+    [['Brown', 206]], // TR260101
+    [['Black', 207], ['Blue', 209], ['Grey Crystal', 213], ['Pink', 219]], // TR260103
+    [['Brown', 208], ['Grey', 210]], // TR260106
+    [['Black', 212], ['Grey', 216], ['Light Blue', 217]], // 8222
+    [['Pink', 214]], // 8227
+    [['Pink', 215]], // 8229
+    [['Crystal Clear', 218]], // 8223
+    [['Sage Green', 220]], // 8224
+  ].map((v) => ({ first: v[0][1], order: 1000 + v[0][1], ...KIDS_TR, variants: v.map(([colour, n]) => [colour, [n]]) })),
+  // men's frames, PKR 2,000: one product per photo
+  ...ROWS.filter((r) => r[0] >= 221 && r[0] <= 232).map((r) => ({ first: r[0], order: 2000 + r[0], ...MENS_2000, variants: [[r[4], [r[0]]]] })),
 ];
 // photos left out on purpose (near-identical duplicate of another photo)
 const SKIP = new Set([3, 131, 137, 197]);

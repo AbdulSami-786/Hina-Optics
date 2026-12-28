@@ -42,7 +42,8 @@ NO_CUTOUT = set(range(133, 139))
 CLEAN_LENS = set(range(157, 189))
 # branded frames (photos 158-189) are published exactly as supplied: no cut-out, no logo removal, no Hina Optics stamp.
 # (CLEAN_LENS / NORMALIZE above are kept for unbranded photos that need them; they are not used for these.)
-AS_IS = set(range(157, 189))
+# (kids TR photos 203-220 and men's photos 221-232 too: the shop asked for them to be uploaded unedited)
+AS_IS = set(range(157, 189)) | set(range(202, 232))
 # frames whose lower rim is clear / graded (not a closed ring), so the colour method can't find the lens: here the bluish backdrop
 # is divided out instead (backdrop and lens haze both become white) and small dark marks away from the frame are dropped.
 NORMALIZE = {164, 170, 174, 187}
